@@ -350,12 +350,8 @@ i[data-lucide]:not(:has(svg)){border-radius:5px;background:currentColor;opacity:
   background:transparent;
   backdrop-filter:blur(20px) saturate(1.6);
   -webkit-backdrop-filter:blur(20px) saturate(1.6);
-  border-bottom:1px solid color-mix(in srgb,var(--border) 40%,transparent);
+  border-bottom:none;
   box-shadow:none;
-}
-#topbar::before{
-  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent),transparent 90%);
 }
 #topbar .bar{
   height:var(--header-h);
@@ -567,7 +563,7 @@ label.lbl{
 /* #endregion */
 
 /* #region === Каркас страниц === */
-#app{padding-top:calc(var(--header-total-h) + 4px);min-height:calc(100vh - 60px)}
+#app{padding-top:10px;min-height:calc(100vh - var(--header-total-h) - 60px)}
 .page{padding-bottom:56px;animation:pageIn .4s var(--ease-out) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
 .reveal{animation:rise .6s var(--ease-out) both;animation-delay:var(--d,0ms)}
@@ -587,7 +583,7 @@ label.lbl{
   display:flex;align-items:center;gap:8px;margin-bottom:16px;line-height:1;
 }
 .panel-title svg{width:14px;height:14px}
-.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:6px;margin-bottom:18px;flex-wrap:wrap}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:0;margin-bottom:18px;flex-wrap:wrap}
 .page-head.inb-page-head{align-items:center;flex-wrap:nowrap;gap:12px}
 .inb-head-acts{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .inb-head-acts .btn{flex:0 0 auto;white-space:nowrap}
@@ -621,6 +617,30 @@ footer.foot,
 }
 .foot a{color:var(--accent);font-weight:600}
 section[id]{scroll-margin-top:calc(var(--header-total-h) + 16px)}
+.mod-card,.disc-col,.project-block,.sec-view,.inb-sec,.fav-card.fav-big,.inbm-mod,.hero,.jr-wrap{
+overflow:hidden;
+overflow:clip;
+}
+.mod-card>.mod-top,.disc-col>.disc-col-head,.project-block>.project-head,
+.sec-view>.sec-view-head,.inb-sec>.inb-sec-head,.fav-card.fav-big>.fav-band,
+.inbm-mod>.inbm-mod-head,.hero>.hero-cover,.jr-wrap>.jr-scroll{
+border-top-left-radius:calc(var(--r-lg) - 1px);
+border-top-right-radius:calc(var(--r-lg) - 1px);
+}
+.hero>.hero-cover{
+border-top-left-radius:calc(var(--r-2xl) - 1px);
+border-top-right-radius:calc(var(--r-2xl) - 1px);
+}
+.project-block{border-radius:var(--r-xl)}
+.project-block>.project-head{
+border-top-left-radius:calc(var(--r-xl) - 1px);
+border-top-right-radius:calc(var(--r-xl) - 1px);
+}
+.mod-card>.mod-body,.disc-col>.disc-items,.sec-view>.sec-view-body,
+.fav-card.fav-big>.fav-inner,.inb-sec>.inb-sec-body{
+border-bottom-left-radius:calc(var(--r-lg) - 1px);
+border-bottom-right-radius:calc(var(--r-lg) - 1px);
+}
 /* #endregion */
 
 /* #region === Главная: герой и сетка === */
@@ -666,72 +686,60 @@ section[id]{scroll-margin-top:calc(var(--header-total-h) + 16px)}
 .hero-meta .chip.hot{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 30%,transparent);color:var(--warn)}
 
 .hero-cover{position:relative}
-/* Compact Bento deadline card — органично встроена в hero-cover */
+/* Дедлайн финального проекта — компактная Bento-плашка на обложке */
 .hero-dline{
-  position:absolute;left:18px;bottom:14px;
-  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 14px;
-  padding:11px 14px 11px 16px;
-  border-radius:16px;
-  background:color-mix(in srgb,var(--surface) 82%,transparent);
-  backdrop-filter:blur(14px) saturate(1.2);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);
-  color:var(--ink);
-  border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
-  z-index:2;transition:.2s var(--ease-out);line-height:1;
-  box-shadow:0 4px 14px -6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12);
-  cursor:pointer;text-align:left;
-  min-width:0;max-width:calc(100% - 36px);
+--hd-tone:var(--success);
+position:absolute;left:18px;bottom:16px;z-index:2;
+display:flex;flex-direction:column;align-items:flex-start;gap:11px;
+width:106px;padding:13px 14px 14px;
+border-radius:20px;
+background:color-mix(in srgb,var(--surface) 80%,transparent);
+backdrop-filter:blur(18px) saturate(1.5);
+-webkit-backdrop-filter:blur(18px) saturate(1.5);
+border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);
+box-shadow:0 6px 18px -10px rgba(10,10,12,.3),var(--shadow-inset);
+color:var(--ink);text-align:left;cursor:pointer;
+transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),background .22s var(--ease-out),border-color .22s var(--ease-out);
 }
 .hero-dline:hover{
-  background:color-mix(in srgb,var(--surface) 94%,transparent);
-  transform:translateY(-2px);
-  border-color:color-mix(in srgb,var(--ink) 14%,transparent);
-  box-shadow:0 10px 28px -8px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.14);
+transform:translateY(-3px);
+background:color-mix(in srgb,var(--surface) 93%,transparent);
+border-color:color-mix(in srgb,var(--hd-tone) 32%,transparent);
+box-shadow:0 16px 32px -14px rgba(10,10,12,.42),var(--shadow-inset);
 }
-.hero-dline .hd-num{
-  font-family:var(--font-display);
-  font-weight:800;font-size:30px;
-  color:var(--accent);
-  letter-spacing:-.04em;line-height:1;
-  font-feature-settings:"tnum" 1;
-  grid-row:span 2;
+.hero-dline:active{transform:translateY(-1px) scale(.985)}
+.hero-dline .hd-ring{
+position:relative;width:30px;height:30px;flex:none;
+display:flex;align-items:center;justify-content:center;
+color:var(--hd-tone);
 }
-.hero-dline .hd-meta{
-  display:flex;flex-direction:column;gap:3px;min-width:0;
-  grid-row:span 2;
-}
-.hero-dline .hd-label{
-  font-family:var(--font-mono);font-size:9.5px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);
-}
+.hero-dline .hd-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hero-dline .hr-track{fill:none;stroke:color-mix(in srgb,var(--ink) 13%,transparent);stroke-width:2.5}
+.hero-dline .hr-prog{fill:none;stroke:var(--hd-tone);stroke-width:2.5;stroke-linecap:round}
+.hero-dline .hd-ring>svg.lucide{position:relative;width:13px;height:13px}
 .hero-dline .hd-date{
-  display:inline-flex;align-items:center;gap:5px;
-  font-family:var(--font-mono);font-size:12px;font-weight:700;
-  color:var(--ink2);letter-spacing:.02em;
+font-family:var(--font-display);font-weight:800;font-size:23px;
+letter-spacing:-.045em;line-height:1;color:var(--ink);
+font-feature-settings:"tnum" 1;
 }
-.hero-dline .hd-date svg{width:12px;height:12px;color:var(--accent)}
-.hero-dline .hd-urg{
-  grid-row:span 2;
-  display:inline-flex;align-items:center;
-  font-size:11px;font-weight:700;
-  padding:5px 10px;border-radius:var(--r-pill);
-  background:var(--accent-soft);color:var(--accent);
-  letter-spacing:-.01em;white-space:nowrap;
+.hero-dline .hd-dot{
+position:absolute;top:14px;right:14px;
+width:7px;height:7px;border-radius:50%;background:var(--hd-tone);
+box-shadow:0 0 0 3px color-mix(in srgb,var(--hd-tone) 16%,transparent);
 }
-/* Состояния срочности */
-.hero-dline.hd-now .hd-num{color:var(--accent)}
-.hero-dline.hd-now .hd-urg{background:var(--accent-soft);color:var(--accent)}
-.hero-dline.hd-soon .hd-num{color:var(--warn)}
-.hero-dline.hd-soon .hd-urg{background:var(--warn-bg);color:var(--warn)}
-.hero-dline.hd-week .hd-num{color:var(--info)}
-.hero-dline.hd-week .hd-urg{background:var(--info-bg);color:var(--info)}
-.hero-dline.hd-calm .hd-num{color:var(--success)}
-.hero-dline.hd-calm .hd-urg{background:var(--success-bg);color:var(--success)}
-.hero-dline.hd-over .hd-num{color:var(--danger)}
-.hero-dline.hd-over .hd-urg{background:var(--danger-bg);color:var(--danger)}
-[data-theme="dark"] .hero-dline{background:color-mix(in srgb,var(--surface) 70%,transparent);border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
-
+.hero-dline.hd-now{--hd-tone:var(--accent)}
+.hero-dline.hd-soon{--hd-tone:var(--warn)}
+.hero-dline.hd-week{--hd-tone:var(--info)}
+.hero-dline.hd-calm{--hd-tone:var(--success)}
+.hero-dline.hd-over{--hd-tone:var(--danger)}
+.hero-dline.hd-now .hd-dot,.hero-dline.hd-over .hd-dot{animation:hdPulse 2.2s ease-in-out infinite}
+@keyframes hdPulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--hd-tone) 6%,transparent)}}
+[data-theme="dark"] .hero-dline{
+background:color-mix(in srgb,var(--surface) 66%,transparent);
+border-color:color-mix(in srgb,var(--ink) 12%,transparent);
+box-shadow:0 10px 26px -12px rgba(0,0,0,.7),var(--shadow-inset);
+}
+[data-theme="dark"] .hero-dline:hover{background:color-mix(in srgb,var(--surface) 84%,transparent)}
 .sec-head{display:flex;align-items:center;gap:10px;margin:28px 0 16px}
 .sec-head h2{font-family:var(--font-head);font-weight:800;font-size:17px;letter-spacing:-.02em}
 .count-badge{
@@ -1001,13 +1009,11 @@ a.it-name:hover{color:var(--pc-accent)}
 .kind-chip.event,.kind-chip.module,.kind-chip.disc,.kind-chip.section,.kind-chip.inbox,.kind-chip.inbox-section{background:var(--pc-bg,var(--bg2));color:var(--pc-text,var(--ink2));border:1px solid var(--pc-border,var(--border))}
 
 .project-block{
-  margin-top:24px;
-  border-radius:var(--r-xl);
-  border:1px solid var(--pc-border);
-  background:var(--surface);
-  overflow:hidden;
-  isolation:isolate;
-  box-shadow:var(--shadow);
+margin-top:24px;
+border-radius:var(--r-xl);
+border:1px solid var(--pc-border);
+background:var(--surface);
+box-shadow:var(--shadow);
 }
 .project-head{
   background:linear-gradient(135deg,var(--pc-bg),color-mix(in srgb,var(--pc-bg) 70%,var(--surface)));
@@ -2037,7 +2043,7 @@ a.pw-link:hover{color:var(--pc-accent)}
 .inb-grip:hover{opacity:1;color:var(--accent);background:var(--bg2)}
 .inb-grip svg{width:14px;height:14px}
 .inb-root{margin-bottom:14px}
-.inb-sec{padding:0;overflow:hidden;margin-bottom:14px;border-radius:var(--r-lg);isolation:isolate}
+.inb-sec{padding:0;margin-bottom:14px;border-radius:var(--r-lg)}
 .inb-sec-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(135deg,var(--accent-soft),var(--surface2));border-bottom:1px dashed var(--border);flex-wrap:wrap}
 .inb-sec-head b{font-size:14.5px;flex:1;min-width:120px;overflow-wrap:anywhere}
 .inb-sec-ic{width:32px;height:32px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow-inset)}
@@ -2275,11 +2281,11 @@ body.gh-locked #topbar,body.gh-locked #app,body.gh-locked .foot{visibility:hidde
   .page-head.inb-page-head .inb-head-acts{width:100%;flex:1 1 100%;margin-left:0}
   .inb-head-acts .btn{flex:1 1 0;padding:0 10px;font-size:13px}
   .inb-head-acts .btn svg{width:14px;height:14px}
-  .hero-dline{left:12px;bottom:10px;padding:9px 12px 9px 14px;gap:8px 10px;grid-template-columns:auto 1fr auto}
-  .hero-dline .hd-num{font-size:24px}
-  .hero-dline .hd-label{font-size:9px}
-  .hero-dline .hd-date{font-size:11px}
-  .hero-dline .hd-urg{font-size:10px;padding:4px 8px}
+  .hero-dline{left:12px;bottom:12px;width:94px;padding:11px 12px 12px;gap:9px;border-radius:17px}
+  .hero-dline .hd-ring{width:26px;height:26px}
+  .hero-dline .hd-ring>svg.lucide{width:12px;height:12px}
+  .hero-dline .hd-date{font-size:20px}
+  .hero-dline .hd-dot{top:12px;right:12px;width:6px;height:6px}
   .psh-body{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av meta" "gpa gpa" "foot foot";gap:12px 16px;padding:18px 16px 16px}
   .psh-id{margin-top:-34px}
   .psh-gpa{align-items:flex-start;text-align:left;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
@@ -2353,99 +2359,81 @@ body.gh-locked #topbar,body.gh-locked #app,body.gh-locked .foot{visibility:hidde
 }
 /* #endregion */
 
-/* === Достижения: PNG-иллюстрации + 3D-наклон === */
-/* === Достижения v3: PNG-иллюстрации + 3D-наклон ===
-   Имена 25 достижений соответствуют порядку в массиве ACH (index 0..24).
-   Файлы называются 01_A.png ... 25_A.png (активные) и 01_B.png ... 25_B.png (заблокированные).
-   Они лежат в папке assets/.
-   */
-
+/* === Достижения v4: объёмные SVG-объекты, без внешних изображений === */
 .ach{
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0;
-  perspective:900px;
+display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0;
+perspective:900px;
 }
 .ach b{font-size:11px;font-weight:700;line-height:1.25;max-height:28px;overflow:hidden;overflow-wrap:anywhere;letter-spacing:-.01em}
 .ach-date{font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.ach.locked b,.ach.locked .ach-date{color:var(--muted)}
 
 /* Контейнер 3D-объекта */
 .ach-medal{
-  position:relative;
-  width:96px;height:96px;
-  flex:none;
-  display:flex;align-items:center;justify-content:center;
-  transform-style:preserve-3d;
-  transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
-  transition:transform .35s var(--ease-out),filter .35s var(--ease-out);
-  filter:drop-shadow(0 12px 22px rgba(15,15,20,.28)) drop-shadow(0 4px 8px rgba(15,15,20,.18));
+position:relative;width:96px;height:96px;flex:none;
+transform-style:preserve-3d;will-change:transform;
+transform:perspective(900px) rotateX(0deg) rotateY(0deg);
+transition:filter .35s var(--ease-out);
+filter:drop-shadow(0 10px 18px rgba(15,15,20,.22)) drop-shadow(0 3px 6px rgba(15,15,20,.14));
 }
-.ach:hover .ach-medal{
-  transition:transform .12s var(--ease-out);
-  filter:drop-shadow(0 18px 30px rgba(15,15,20,.34)) drop-shadow(0 6px 10px rgba(15,15,20,.22));
-}
-.ach-medal .am-rim,
-.ach-medal .am-face,
-.ach-medal .am-gloss{position:absolute;inset:0;border-radius:24%;pointer-events:none;opacity:0}
-.ach-medal .am-ic{display:none}
+.ach:hover .ach-medal{filter:drop-shadow(0 18px 28px rgba(15,15,20,.3)) drop-shadow(0 5px 10px rgba(15,15,20,.18))}
+.ach.locked .ach-medal{filter:drop-shadow(0 5px 9px rgba(15,15,20,.13))}
+[data-theme="dark"] .ach.unlocked .ach-medal{filter:drop-shadow(0 12px 22px rgba(0,0,0,.6)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+[data-theme="dark"] .ach.locked .ach-medal{filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
 
-/* PNG-изображение-объект */
-.ach-img{
-  position:relative;
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  transform:translateZ(20px);
-  transition:transform .35s var(--ease-out);
-  user-select:none;-webkit-user-drag:none;
+/* Слои объекта */
+.ach-obj{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(0)}
+.ach-ic{
+position:absolute;left:50%;top:50%;width:38%;height:38%;
+display:flex;align-items:center;justify-content:center;
+transform:translate(-50%,-50%) translateZ(22px);
+filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));
+pointer-events:none;
 }
-.ach:hover .ach-img{transform:translateZ(28px) scale(1.04)}
+.ach-ic svg.lucide{
+width:100%;height:100%;stroke-width:2.2;
+stroke:url(#ldzIc);color:var(--am-hi);
+}
+.ach.locked .ach-ic{opacity:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.ach.locked .ach-ic svg.lucide{stroke:url(#ldzIcL);color:#EDEFF3}
 
-/* Подложка-блик под PNG */
-.ach-glow{
-  position:absolute;inset:6%;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc-accent,var(--accent)) 20%,transparent),transparent 65%);
-  opacity:.6;pointer-events:none;transform:translateZ(4px);
+/* Блик, следящий за курсором */
+.ach-shine{
+position:absolute;inset:9%;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at var(--mx,34%) var(--my,26%),rgba(255,255,255,.5),rgba(255,255,255,0) 58%);
+opacity:0;transform:translateZ(14px);transition:opacity .25s var(--ease-out);
+mix-blend-mode:screen;
 }
+.ach:hover .ach-shine{opacity:.85}
+.ach.locked .ach-shine{display:none}
 
-/* Заблокированное достижение: десатурация + затемнение */
-.ach.locked .ach-img{
-  filter:grayscale(1) brightness(.65) contrast(.95);
-  opacity:.85;
-}
-.ach.locked .ach-medal{
-  filter:drop-shadow(0 6px 10px rgba(15,15,20,.14));
-}
-.ach.locked b,.ach.locked .ach-date{color:var(--muted)}
-
-/* Активное достижение: лёгкое появление */
+/* Появление полученной награды */
 .ach.unlocked .ach-medal{animation:achPop .55s var(--ease-spring) both}
-@keyframes achPop{from{transform:perspective(900px) rotateX(15deg) rotateY(-25deg) scale(.6);opacity:.4}}
+@keyframes achPop{from{transform:perspective(900px) rotateX(14deg) rotateY(-22deg) scale(.62);opacity:.35}}
 
-/* Декоративные искры для редких достижений */
+/* Искры редких наград */
 .ach.unlocked.tier-rare .ach-medal::before,
 .ach.unlocked.tier-rare .ach-medal::after{
-  content:'';position:absolute;
-  width:14px;height:14px;border-radius:50%;
-  background:radial-gradient(circle,var(--acid),transparent 70%);
-  filter:blur(2px);
-  pointer-events:none;
-  transform:translateZ(40px);
-  animation:rareSpark 3.6s ease-in-out infinite;
+content:'';position:absolute;width:13px;height:13px;border-radius:50%;
+background:radial-gradient(circle,var(--acid),transparent 70%);
+filter:blur(2px);pointer-events:none;transform:translateZ(34px);
+animation:rareSpark 3.6s ease-in-out infinite;
 }
 .ach.unlocked.tier-rare .ach-medal::before{top:-2px;right:-4px;animation-delay:.4s}
 .ach.unlocked.tier-rare .ach-medal::after{bottom:2px;left:-4px;width:10px;height:10px;animation-delay:1.6s}
-@keyframes rareSpark{0%,100%{opacity:.3;transform:translateZ(40px) scale(.6)}50%{opacity:1;transform:translateZ(40px) scale(1.2)}}
+@keyframes rareSpark{0%,100%{opacity:.3;transform:translateZ(34px) scale(.6)}50%{opacity:1;transform:translateZ(34px) scale(1.2)}}
 
-/* Подпись-дата под объектом */
+/* Прогресс в заголовке панели */
 .ach-prog{flex:1;max-width:190px;margin-left:auto;display:flex;align-items:center}
 .ach-prog .bar{flex:1;height:5px}
 
-/* Контейнер-клип для ленты/сетки */
+/* Лента и полная сетка */
 .ach-clip{position:relative}
 .ach-clip:not(.open) .ach-grid{
-  display:flex;gap:14px;overflow-x:auto;
-  padding:10px 4px 14px;
-  scroll-snap-type:x proximity;
-  scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
+display:flex;gap:14px;overflow-x:auto;
+padding:10px 4px 14px;
+scroll-snap-type:x proximity;
+scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
 }
 .ach-clip:not(.open) .ach{flex:0 0 104px;scroll-snap-align:start}
 .ach-clip:not(.open) .ach-grid::-webkit-scrollbar{height:8px}
@@ -2456,14 +2444,17 @@ body.gh-locked #topbar,body.gh-locked #app,body.gh-locked .foot{visibility:hidde
 .ach-clip.open .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px;padding:8px 4px 4px}
 .ach-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 
-/* Уменьшенные размеры на мобильных */
 @media(max-width:760px){
-  .ach-clip:not(.open) .ach{flex-basis:92px}
-  .ach-clip.open .ach-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 10px}
-  .ach-medal{width:84px;height:84px}
-  .ach-prog{max-width:120px}
+.ach-clip:not(.open) .ach{flex-basis:92px}
+.ach-clip.open .ach-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 10px}
+.ach-medal{width:84px;height:84px}
+.ach-prog{max-width:120px}
 }
-
+/* На тач-устройствах tilt отключён, блик статичный */
+@media(hover:none){
+.ach-shine{display:none}
+.ach-medal{transform:none!important}
+}
 </style>
 
 </head>
@@ -3123,15 +3114,18 @@ return`<a class="proj-deadline pd-${urg.cls} pc-${m.color} reveal" style="--d:24
 }
 function homeProjIndicatorHtml(best){
 if(!best)return'';
-const{m,p,days}=best;
+const{p,days}=best;
 const d=fromISO(p.dueDate);
-const dateStr=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
+const dateStr=pad(d.getDate())+'.'+pad(d.getMonth()+1);
 const cls=days<0?'over':days===0?'now':days<=3?'soon':days<=7?'week':'calm';
-const urgLbl=days<0?'просрочено':days===0?'сегодня':days<=3?days+' дн.':days<=7?days+' дн.':'в запасе';
-return`<button class="hero-dline hd-${cls}" data-action="home-proj-info" aria-label="Ближайший финальный проект: ${esc(p.name)}">
-<span class="hd-num">${days<0?(-days):days}</span>
-<span class="hd-meta"><span class="hd-label">дней до сдачи</span><span class="hd-date"><i data-lucide="calendar"></i>${dateStr}</span></span>
-<span class="hd-urg">${urgLbl}</span>
+const prog=days<0?1:days===0?1:clamp(1-days/30,.08,1);
+const C=81.68;
+const off=(C*(1-prog)).toFixed(2);
+const stateLbl=days<0?'просрочено':days===0?'сдача сегодня':days<=3?'сдача близко':days<=7?'на этой неделе':'в запасе';
+return`<button class="hero-dline hd-${cls}" data-action="home-proj-info" title="${esc(p.name)} · ${fmtLong(p.dueDate)} · ${stateLbl}" aria-label="Финальный проект «${esc(p.name)}»: сдача ${fmtLong(p.dueDate)}, ${stateLbl}">
+<span class="hd-ring"><svg class="hd-ring-svg" viewBox="0 0 30 30" aria-hidden="true"><circle class="hr-track" cx="15" cy="15" r="13"></circle><circle class="hr-prog" cx="15" cy="15" r="13" style="stroke-dasharray:${C};stroke-dashoffset:${off}"></circle></svg><i data-lucide="flag"></i></span>
+<span class="hd-date">${dateStr}</span>
+<span class="hd-dot" aria-hidden="true"></span>
 </button>`;
 }
 function homeProjInfoModal(){
@@ -5440,10 +5434,106 @@ ACH.forEach(a=>{if(!state.achievements[a.id]&&a.test(s)){state.achievements[a.id
 if(!fresh.length)return;save();
 if(!silent){const a=fresh[0];toast('Достижение: '+a.name+(fresh.length>1?' (+ ещё '+(fresh.length-1)+')':''),{type:'success',duration:6000});confetti(innerWidth*.5,innerHeight*.35);const p=$('#ach-panel');if(p){p.innerHTML=achPanelHtml();icons();sizeAch()}}
 }
+
+// #region Достижения: генератор объёмных объектов
+const ACH_PAL={
+gold:['#FFF6D8','#F7CE5B','#C98A16','#7A4E06'],
+silver:['#FFFFFF','#DCE3EC','#9AA6B6','#5A6472'],
+bronze:['#FFE2C4','#E0A063','#A9662C','#6A3A12'],
+emerald:['#DFFCE9','#5FD69A','#1E9A63','#0B5236'],
+azure:['#E2F4FF','#6FC2F0','#2179B8','#0C4468'],
+indigo:['#E6E7FF','#8C8FF0','#4245B8','#22246A'],
+violet:['#F3E6FF','#BE8CF5','#7A3FC0','#3E1A6B'],
+coral:['#FFE6DA','#FF9A6B','#D2542A','#7A2A12'],
+rose:['#FFE3EE','#FF8FB4','#C93F70','#75143C'],
+teal:['#DDFBF6','#5FD8CB','#189A90','#0A4E4A'],
+amber:['#FFF0D2','#FFC463','#C97A12','#7A4406'],
+rare:['#FFFFFF','#C9F158','#7C3AED','#2A0E63'],
+lock:['#EDEFF3','#C3C8D1','#8A9099','#4A4F58']
+};
+const ACH_SHAPES={
+circle:'M50 5A45 45 0 1 1 50 95A45 45 0 1 1 50 5Z',
+squircle:'M50 5C80 5 95 20 95 50C95 80 80 95 50 95C20 95 5 80 5 50C5 20 20 5 50 5Z',
+shield:'M50 4L88 17V49C88 72 71 88 50 96C29 88 12 72 12 49V17Z',
+hex:'M50 4L89 27V73L50 96L11 73V27Z',
+octagon:'M32 5H68L95 32V68L68 95H32L5 68V32Z',
+banner:'M16 8H84V70L50 94L16 70Z',
+pentagon:'M50 4L95 37L78 92H22L5 37Z',
+diamond:'M50 3L96 50L50 97L4 50Z',
+star:'M50 3L61.8 33.8L94.7 35.5L69 56.2L77.6 88L50 70L22.4 88L31 56.2L5.3 35.5L38.2 33.8Z',
+burst:'M50 2L58.3 19.1L74 10.4L72.6 27.4L89.6 26L80.9 41.7L98 50L80.9 58.3L89.6 74L72.6 72.6L74 89.6L58.3 80.9L50 98L41.7 80.9L26 89.6L27.4 72.6L10.4 74L19.1 58.3L2 50L19.1 41.7L10.4 26L27.4 27.4L26 10.4L41.7 19.1Z'
+};
+function achPal(tier){return ACH_PAL[tier]||ACH_PAL.gold}
+function achObjHtml(a,idx,unlocked){
+const id='ao'+idx,pal=unlocked?achPal(a.tier):ACH_PAL.lock;
+const[hi,mid,lo,deep]=pal;
+const d=ACH_SHAPES[a.shape]||ACH_SHAPES.circle;
+const icon=unlocked?a.icon:'lock';
+return`<span class="ach-medal shape-${a.shape}" data-tier="${a.tier}" data-unlocked="${unlocked?1:0}">
+<svg class="ach-obj" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="${id}b" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".38" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+<linearGradient id="${id}f" x1=".2" y1=".05" x2=".8" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".3" stop-color="${mid}"/><stop offset=".78" stop-color="${lo}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+<radialGradient id="${id}s" cx=".32" cy=".2" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="${id}g" cx=".7" cy=".88" r=".62"><stop offset="0" stop-color="${hi}" stop-opacity=".5"/><stop offset="1" stop-color="${hi}" stop-opacity="0"/></radialGradient>
+<linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="${deep}" stop-opacity=".5"/></linearGradient>
+</defs>
+<path d="${d}" fill="url(#${id}b)"/>
+<path d="${d}" fill="url(#${id}f)" transform="translate(50 50) scale(.86) translate(-50 -50)"/>
+<path d="${d}" fill="url(#${id}g)" transform="translate(50 50) scale(.86) translate(-50 -50)"/>
+<path d="${d}" fill="url(#${id}s)" transform="translate(50 50) scale(.86) translate(-50 -50)"/>
+<path d="${d}" fill="none" stroke="url(#${id}e)" stroke-width="2.4" transform="translate(50 50) scale(.93) translate(-50 -50)"/>
+<path d="${d}" fill="none" stroke="${deep}" stroke-opacity=".35" stroke-width="1.2"/>
+</svg>
+<span class="ach-ic"><i data-lucide="${icon}"></i></span>
+<span class="ach-shine"></span>
+</span>`;
+}
+function achDefsHtml(){
+return`<svg class="ach-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<linearGradient id="ldzIc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f4f8"/><stop offset="1" stop-color="#cfd6e0"/></linearGradient>
+<linearGradient id="ldzIcL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c0cb"/></linearGradient>
+</defs></svg>`;
+}
+// Tilt: делегирование на document — слушатели не дублируются при render()
+let achTiltEl=null,achTiltRaf=null,achRX=0,achRY=0,achTRX=0,achTRY=0;
+function achTiltTick(){
+if(!achTiltEl){achTiltRaf=null;return}
+achRX+=(achTRX-achRX)*.18;achRY+=(achTRY-achRY)*.18;
+achTiltEl.style.transform=`perspective(900px) rotateX(${achRX.toFixed(2)}deg) rotateY(${achRY.toFixed(2)}deg)`;
+if(Math.abs(achTRX-achRX)<.2&&Math.abs(achTRY-achRY)<.2&&achTRX===0&&achTRY===0){
+achTiltEl.style.transform='';achTiltEl=null;achTiltRaf=null;return;
+}
+achTiltRaf=requestAnimationFrame(achTiltTick);
+}
+function achTiltReset(){
+achTRX=0;achTRY=0;
+if(achTiltEl){achTiltEl.style.setProperty('--mx','34%');achTiltEl.style.setProperty('--my','26%')}
+if(!achTiltRaf)achTiltRaf=requestAnimationFrame(achTiltTick);
+}
+document.addEventListener('pointermove',e=>{
+if(e.pointerType!=='mouse')return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const card=e.target.closest&&e.target.closest('.ach');
+const medal=card?card.querySelector('.ach-medal'):null;
+if(!medal){if(achTiltEl)achTiltReset();return}
+if(achTiltEl!==medal){if(achTiltEl)achTiltEl.style.transform='';achTiltEl=medal;achRX=0;achRY=0}
+const r=card.getBoundingClientRect();
+const dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+const dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+achTRY=clamp(dx*18,-22,22);achTRX=clamp(-dy*14,-16,16);
+medal.style.setProperty('--mx',clamp((e.clientX-r.left)/r.width*100,0,100).toFixed(1)+'%');
+medal.style.setProperty('--my',clamp((e.clientY-r.top)/r.height*100,0,100).toFixed(1)+'%');
+if(!achTiltRaf)achTiltRaf=requestAnimationFrame(achTiltTick);
+},{passive:true});
+document.addEventListener('pointerleave',()=>achTiltReset());
+addEventListener('scroll',()=>{if(achTiltEl)achTiltReset()},true);
+// #endregion
+
 function achPanelHtml(){
 const got=ACH.filter(a=>state.achievements[a.id]).length;
 return`<div class="panel-title"><i data-lucide="trophy"></i>Достижения<span class="count-badge">${got}/${ACH.length}</span><span class="ach-prog"><span class="bar" style="--p:${ACH.length?got/ACH.length:0}"><i></i></span></span></div>
-<div class="ach-clip${ui.achOpen?' open':''}" id="ach-clip"><div class="ach-grid" id="ach-grid">${ACH.map(a=>{const un=state.achievements[a.id];return`<div class="ach${un?' unlocked':' locked'} tier-${a.tier}" data-tip="${esc(a.desc)}${un?`<span class='tt-sub'>Получено ${fmtLong(un.slice(0,10))}</span>`:`<span class='tt-sub'>Ещё закрыто</span>`}"><span class="ach-medal shape-${a.shape}"><span class="am-rim"></span><span class="am-face"></span><span class="am-gloss"></span><i data-lucide="${un?a.icon:'lock'}" class="am-ic"></i></span><b>${esc(a.name)}</b><span class="ach-date">${un?fmtLong(un.slice(0,10)):'закрыто'}</span></div>`}).join('')}</div></div>
+<div class="ach-clip${ui.achOpen?' open':''}" id="ach-clip"><div class="ach-grid" id="ach-grid">${ACH.map((a,i)=>{const un=state.achievements[a.id];return`<div class="ach${un?' unlocked':' locked'} tier-${a.tier}" data-ach="${a.id}" data-tip="${esc(a.desc)}${un?`<span class='tt-sub'>Получено ${fmtLong(un.slice(0,10))}</span>`:`<span class='tt-sub'>Ещё закрыто</span>`}">${achObjHtml(a,i,!!un)}<b>${esc(a.name)}</b><span class="ach-date">${un?fmtLong(un.slice(0,10)):'закрыто'}</span></div>`}).join('')}</div></div>
 <div class="ach-foot"><span class="hint">${ui.achOpen?'Полная коллекция наград':'Листайте ленту вбок'}</span><button class="exp-btn" data-action="ach-toggle" id="ach-toggle"><i data-lucide="chevron-${ui.achOpen?'up':'down'}"></i>${ui.achOpen?'Свернуть':'Все награды'}</button></div>`;
 }
 function sizeAch(){const c=$('#ach-clip');if(c)c.classList.toggle('open',ui.achOpen)}
@@ -5992,6 +6082,7 @@ document.addEventListener('pointercancel',()=>inbCleanup());
 // #region Инициализация
 async function init(){
 load();applyTheme();
+document.body.insertAdjacentHTML('beforeend',achDefsHtml());
 $('#file-import').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';importFile(f)});
 const remote=await GH.boot();
 if(remote){state=normalize(remote);try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
@@ -6005,182 +6096,6 @@ if(GH.dirty)GH.pushNow();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 // #endregion
-
-</script>
-<script>
-/* === Достижения v3: PNG-объекты + 3D-наклон вслед за курсором ===
-   Этот скрипт НЕ трогает бизнес-логику: он только дополняет DOM после рендера.
-   Он вызывается ПОСЛЕ основного render()/icons().
-   В существующей разметке .ach-medal содержат .am-rim/.am-face/.am-gloss/.am-ic
-   (старая декоративная подложка). Мы:
-     1) сохраняем tier/shape/unlocked/locked через атрибуты,
-     2) добавляем <img class="ach-img" src="assets/NN_A.png|NN_B.png"> внутрь .ach-medal,
-     3) обновляем иконку .am-ic на «замок» для locked-достижений (уже сделано в исходном коде),
-     4) навешиваем обработчики mousemove для наклона.
-   Файлы PNG кладёт пользователь в /assets/. Если файла нет — img выдаёт onerror и
-   мы прячем его, оставляя прежнюю декоративную подложку. */
-
-(function(){
-  'use strict';
-
-  // Соответствие id достижения -> порядковый номер файла (1..25) по порядку в ACH
-  // ACH порядок захардкожен в исходном коде; ниже тот же порядок.
-  var ACH_ORDER = [
-    't1','t10','t50','g1','g10','g25','m1','m3','mall','d1','d5',
-    's3','s7','s30','h1','h10','h50','ss10','gpa4','gpa45','p1','p3','res','c50','c90'
-  ];
-  var ACH_INDEX = {};
-  ACH_ORDER.forEach(function(id,i){ ACH_INDEX[id] = i+1; });
-
-  function pad2(n){ return (n<10?'0':'')+n; }
-
-  function enhanceAch(container){
-    if(!container) container = document;
-    var medals = container.querySelectorAll('.ach-medal');
-    medals.forEach(function(medal){
-      if(medal.getAttribute('data-ach-enhanced')) return;
-      var ach = medal.closest('.ach');
-      if(!ach) return;
-      var achBlock = ach.closest('.ach-grid') || ach.parentElement;
-      //tier берётся из класса tier-* на .ach
-      var tier = '';
-      ach.classList && ach.classList.forEach && 0; // no-op
-      (ach.className||'').split(/\s+/).forEach(function(c){
-        if(c.indexOf('tier-')===0) tier = c.slice(5);
-      });
-      medal.setAttribute('data-tier', tier);
-      var unlocked = ach.classList.contains('unlocked');
-      medal.setAttribute('data-unlocked', unlocked?'1':'0');
-
-      // Определим порядковый номер файла по индексу внутри .ach-grid.
-      // Но мы не знаем id — извлечём по позиции в DOM .ach-grid (в порядке ACH).
-      var grid = ach.closest('.ach-grid');
-      var idx = -1;
-      if(grid){
-        var all = Array.prototype.slice.call(grid.querySelectorAll('.ach'));
-        idx = all.indexOf(ach);
-      }
-      if(idx<0) idx = 0;
-      var num = idx+1;
-      var variant = unlocked ? 'A' : 'B';
-      var src = 'assets/'+pad2(num)+'_'+variant+'.png';
-
-      // Спрячем старые декоративные слои
-      ['am-rim','am-face','am-gloss'].forEach(function(cls){
-        var el = medal.querySelector('.'+cls);
-        if(el) el.style.display='none';
-      });
-      var amIc = medal.querySelector('.am-ic');
-      if(amIc) amIc.style.display='none';
-      var spark = medal.querySelector('.ach-spark');
-      if(spark) spark.style.display='none';
-
-      // Подложка-блик
-      if(!medal.querySelector('.ach-glow')){
-        var glow = document.createElement('span');
-        glow.className = 'ach-glow';
-        medal.appendChild(glow);
-      }
-
-      // PNG-объект
-      var img = medal.querySelector('img.ach-img');
-      if(!img){
-        img = document.createElement('img');
-        img.className = 'ach-img';
-        img.alt = ach.querySelector('b') ? ach.querySelector('b').textContent : '';
-        img.draggable = false;
-        img.referrerPolicy = 'no-referrer';
-        medal.appendChild(img);
-      }
-      img.onerror = function(){
-        // файла нет — прячем img, возвращаем старую подложку
-        img.style.visibility='hidden';
-        ['am-rim','am-face','am-gloss'].forEach(function(cls){
-          var el = medal.querySelector('.'+cls);
-          if(el){ el.style.display=''; el.style.opacity=''; }
-        });
-        if(amIc){ amIc.style.display=''; }
-        if(spark){ spark.style.display=''; }
-      };
-      img.onload = function(){ img.style.visibility='visible'; };
-      if(img.getAttribute('src')!==src) img.src = src;
-
-      medal.setAttribute('data-ach-enhanced','1');
-
-      // 3D-наклон вслед за курсором
-      bindTilt(ach, medal);
-    });
-  }
-
-  function bindTilt(ach, medal){
-    var prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(prefersReduced) return;
-    var raf=null, targetRX=0, targetRY=0, curRX=0, curRY=0, hovering=false;
-
-    function onMove(e){
-      var rect = ach.getBoundingClientRect();
-      var cx = rect.left + rect.width/2;
-      var cy = rect.top + rect.height/2;
-      var dx = (e.clientX - cx) / (rect.width/2);
-      var dy = (e.clientY - cy) / (rect.height/2);
-      // dx<0 курсор слева -> наклон вправо (rotateY отрицательный? подберём)
-      // dy>0 курсор снизу -> наклон верхней частью к нам (rotateX отрицательный)
-      targetRY = clamp(dx * 18, -22, 22);
-      targetRX = clamp(-dy * 14, -16, 16);
-      if(!raf) raf = requestAnimationFrame(tick);
-    }
-    function onEnter(){ hovering=true; if(!raf) raf=requestAnimationFrame(tick); }
-    function onLeave(){
-      hovering=false;
-      targetRX=0; targetRY=0;
-      if(!raf) raf=requestAnimationFrame(tick);
-    }
-    function tick(){
-      curRX += (targetRX-curRX)*0.18;
-      curRY += (targetRY-curRY)*0.18;
-      var done = Math.abs(targetRX-curRX)<.3 && Math.abs(targetRY-curRY)<.3;
-      medal.style.transform =
-        'perspective(900px) rotateX('+curRX.toFixed(2)+'deg) rotateY('+curRY.toFixed(2)+'deg)';
-      if(done && !hovering){
-        medal.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg)';
-        raf=null; return;
-      }
-      raf=requestAnimationFrame(tick);
-    }
-    function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-
-    ach.addEventListener('pointermove', onMove, {passive:true});
-    ach.addEventListener('pointerenter', onEnter, {passive:true});
-    ach.addEventListener('pointerleave', onLeave, {passive:true});
-    ach.addEventListener('pointercancel', onLeave, {passive:true});
-  }
-
-  // Наблюдаем за перерисовкой: каждый раз когда #app меняется, дополняем достижения
-  function scan(){
-    enhanceAch(document);
-  }
-  // Запуск после первой отрисовки и по таймеру
-  if(document.readyState==='complete' || document.readyState==='interactive'){
-    setTimeout(scan, 0);
-  } else {
-    document.addEventListener('DOMContentLoaded', scan);
-  }
-  // Наблюдаем за изменениями в #app (события router'а заменяют innerHTML)
-  var appRoot = document.getElementById('app');
-  if(appRoot && typeof MutationObserver!=='undefined'){
-    var mo = new MutationObserver(function(muts){
-      // Делаемся не на каждый мутация, а на пакеты
-      scan();
-    });
-    mo.observe(appRoot, {childList:true, subtree:true});
-  }
-  // Так же ловим перерисовку шапки (сессии и т.д.)
-  var bar = document.getElementById('bar-actions');
-  if(bar && typeof MutationObserver!=='undefined'){
-    var mo2 = new MutationObserver(function(){ scan(); });
-    mo2.observe(bar, {childList:true, subtree:true});
-  }
-})();
 
 </script>
 </body>
