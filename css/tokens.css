@@ -1,0 +1,129 @@
+/* Editorial Glass / Tactile Studio — Design Tokens */
+:root {
+  /* Typography */
+  --font-display: 'Unbounded', 'Google Sans', system-ui, sans-serif;
+  --font-sans: 'Google Sans Text', 'Google Sans', 'Onest', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Rhythm */
+  --container-max: 1220px;
+  --gutter: clamp(16px, 3.2vw, 40px);
+  --topbar-h: 66px;
+  --section-gap: clamp(32px, 5vw, 68px);
+  --grid-gap: clamp(14px, 1.8vw, 24px);
+  --pad-card: clamp(18px, 2.2vw, 28px);
+  --pad-compact: clamp(12px, 1.4vw, 18px);
+
+  /* Radii (tactile, non-uniformly softer than rigid pills) */
+  --r-xl: 32px;
+  --r-lg: 26px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --r-xs: 10px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --t-fast: 150ms;
+  --t-med: 260ms;
+  --t-slow: 420ms;
+
+  /* Light Palette (default) */
+  --bg: #F6F5F2;
+  --bg-elev: #FFFFFF;
+  --bg-sunken: #ECEAE4;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.9);
+
+  --ink: #141518;
+  --ink-2: #4B4F59;
+  --ink-3: #7A7F8C;
+  --ink-inv: #FFFFFF;
+
+  --line: rgba(20, 21, 24, 0.09);
+  --line-strong: rgba(20, 21, 24, 0.16);
+
+  --shadow-xs: 0 1px 2px rgba(20, 21, 24, 0.04);
+  --shadow-sm: 0 6px 20px -6px rgba(20, 21, 24, 0.08), 0 1px 3px rgba(20, 21, 24, 0.04);
+  --shadow-md: 0 18px 44px -14px rgba(20, 21, 24, 0.14), 0 4px 12px rgba(20, 21, 24, 0.05);
+  --shadow-lg: 0 32px 72px -20px rgba(20, 21, 24, 0.22);
+
+  /* Accent defaults (yellow) */
+  --accent: #E6B800;
+  --accent-2: #FF7A1A;
+  --accent-soft: rgba(230, 184, 0, 0.16);
+  --accent-ink: #141518;
+  --orb-a: rgba(230, 184, 0, 0.22);
+  --orb-b: rgba(74, 124, 255, 0.14);
+
+  /* Semantic */
+  --ok: #16A34A;
+  --warn: #D97706;
+  --err: #DC2626;
+
+  /* Z-index layers */
+  --z-bg: 0;
+  --z-header: 40;
+  --z-drop: 60;
+  --z-toast: 80;
+  --z-modal: 100;
+}
+
+[data-theme="dark"] {
+  --bg: #0C0E12;
+  --bg-elev: #14171F;
+  --bg-sunken: #0A0C10;
+  --bg-glass: rgba(20, 23, 31, 0.72);
+  --bg-glass-strong: rgba(24, 28, 38, 0.92);
+
+  --ink: #F3F4F6;
+  --ink-2: #A6ADBC;
+  --ink-3: #6C7384;
+  --ink-inv: #0C0E12;
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 10px 26px -8px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 24px 54px -16px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 38px 86px -22px rgba(0, 0, 0, 0.82);
+
+  --orb-a: rgba(230, 184, 0, 0.14);
+  --orb-b: rgba(99, 102, 241, 0.15);
+}
+
+/* Accent presets */
+[data-accent="yellow"] {
+  --accent: #EAB308;
+  --accent-2: #F97316;
+  --accent-soft: rgba(234, 179, 8, 0.16);
+  --accent-ink: #121316;
+}
+[data-accent="cobalt"] {
+  --accent: #3B82F6;
+  --accent-2: #06B6D4;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-ink: #FFFFFF;
+}
+[data-accent="emerald"] {
+  --accent: #10B981;
+  --accent-2: #14B8A6;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-ink: #07130E;
+}
+[data-accent="coral"] {
+  --accent: #F43F5E;
+  --accent-2: #FB923C;
+  --accent-soft: rgba(244, 63, 94, 0.16);
+  --accent-ink: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+    --t-slow: 0ms;
+  }
+}
