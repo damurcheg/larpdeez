@@ -337,7 +337,7 @@ function save(){
 const saveSoon=debounce(()=>{if(save()){const a=$('.autosave');if(a){a.classList.remove('pulse');void a.offsetWidth;a.classList.add('pulse')}}},400);
 const ui={months:{side:curMonth()},weekAnchor:null,calDay:null,expanded:new Set(),viewExpanded:new Set(),focusSel:null,
   secOpen:new Set(),scrollSel:null,chart:{scope:'course',mid:'',did:''},
-  inboxSort:null,favExpand:new Set(),overdueOpen:false,planDraft:null,edOpen:{info:false,profile:false},achOpen:false,compOpen:false,calScrollMem:null,homeActiveOpen:false,homeDoneOpen:false,tagInputOpen:null};
+  inboxSort:null,favExpand:new Set(),overdueOpen:false,planDraft:null,edOpen:{info:false,profile:false},achOpen:false,compOpen:false,calScrollMem:null,homeActiveOpen:false,homeDoneOpen:false,tagInputOpen:null,edTree:{mods:new Set(),discs:new Set()}};
 const findM=id=>state.modules.find(m=>m.id===id);
 const findD=(m,id)=>m?m.disciplines.find(d=>d.id===id):null;
 const findI=(d,id)=>d?d.items.find(i=>i.id===id):null;

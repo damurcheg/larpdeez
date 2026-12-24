@@ -661,3 +661,20 @@ a.pw-link:hover{color:var(--pc-accent)}
 @media(max-width:340px){
   .fav-grid{grid-template-columns:1fr}
 }
+
+/* Вложенное дерево редактора курса */
+.cst-sub{display:flex;flex-direction:column;gap:7px;margin:9px 0 3px 27px;padding-left:13px;border-left:1px dashed var(--border2)}
+.cst-block{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:9px 11px;box-shadow:var(--shadow-inset);position:relative}
+.cst-block.task{border-left:3px solid var(--pc-accent)}
+.cst-block.dragging{opacity:.4}
+.cst-block.drop-before::before{content:'';position:absolute;left:6px;right:6px;top:-5px;height:3px;border-radius:3px;background:var(--accent)}
+.cst-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cst-head .field.inline{flex:1 1 140px;min-width:0}
+.cst-act{flex:none}
+.cst-meta{font-size:11px;color:var(--muted);white-space:nowrap}
+.cst-items{display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){
+  .cst-sub{margin:8px 0 2px 8px;padding-left:9px}
+  .cst-block{padding:8px 9px}
+  .cst-acts{width:100%;justify-content:flex-end;flex-wrap:wrap}
+}

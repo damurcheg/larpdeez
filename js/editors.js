@@ -69,24 +69,7 @@ ${edCollapse('profile','user-round','Персональный профиль',pr
 <div class="panel-title"><i data-lucide="layers"></i>Структура курса</div>
 <p class="hint" style="margin-bottom:12px">Перетаскивайте модули за ручку. Название и иконка меняются прямо в карточке.</p>
 <div class="sort-list" data-sortlist="modules">
-${state.modules.map((m,i)=>{const inf=moduleInfo(m);return`<div class="sort-row mod-ed-row pc-${m.color}" data-drag="${m.id}" data-list="modules">
-<span class="grip" draggable="true" data-drag="${m.id}" data-list="modules" title="Перетащить"><i data-lucide="grip-vertical"></i></span>
-<button class="row-ic" data-action="open-icon" data-kind="module" data-mid="${m.id}" title="Выбрать иконку"><i data-lucide="${m.icon}"></i></button>
-<div class="mer-main">
-<input class="field inline" data-bind="module.${m.id}.name" value="${esc(m.name)}" placeholder="Название модуля">
-<div class="mer-meta">
-<span class="mer-chip"><i data-lucide="library"></i>${m.disciplines.length} ${plural(m.disciplines.length,['дисциплина','дисциплины','дисциплин'])}</span>
-${inf.done
-?`<span class="mer-done">${inf.mg?`${letterChip(inf.mg)}<b>${inf.mg.toFixed(1)}</b>`:'<i data-lucide="check-check"></i>зачёт'}</span>`
-:`<span class="mer-prog"><span class="bar" style="--p:${inf.progress}"><i></i></span><b>${Math.round(inf.progress*100)}%</b></span>`}
-</div>
-</div>
-<div class="mer-acts">
-${arrows('modules','',m.id,i,state.modules.length)}
-<a class="icon-btn plain sm" href="#/editor/module/${m.id}" title="Редактор модуля"><i data-lucide="chevron-right"></i></a>
-<button class="icon-btn plain sm danger" data-action="del-module" data-id="${m.id}" title="Удалить модуль"><i data-lucide="trash-2"></i></button>
-</div>
-</div>`}).join('')}
+${state.modules.map((m,i)=>moduleTreeHtml(m,i)).join('')}
 </div>
 <button class="add-line" data-action="add-module" style="margin-top:12px"><i data-lucide="plus"></i>Добавить модуль</button>
 </div>
@@ -239,6 +222,7 @@ function itemEdHtml(m,d,i,sid){
 ${g?letterChip(g.g):''}
 ${layoutArrows(m,d,i.id,'item',sid)}
 <button class="btn btn-ghost sm" data-action="expand-item" data-id="${i.id}"><i data-lucide="chevron-${open?'up':'down'}"></i>${open?'Свернуть':'Развернуть'}</button>
+<a class="icon-btn plain sm" href="#/module/${m.id}/discipline/${d.id}" title="Открыть страницу элемента"><i data-lucide="arrow-up-right"></i></a>
 <button class="icon-btn plain sm danger" data-action="del-item" data-mid="${m.id}" data-did="${d.id}" data-id="${i.id}" title="Удалить"><i data-lucide="trash-2"></i></button>
 </div>
 ${open?`<div class="item-ed-body">
@@ -596,3 +580,73 @@ act('ctag-del',(btn,ds)=>{
 });
 act('export',()=>exportData());
 act('import',()=>$('#file-import').click());
+
+/* ---------- Вложенное дерево редактора курса ---------- */
+function moduleTreeHtml(m,i){
+  const inf=moduleInfo(m),open=ui.edTree.mods.has(m.id);
+  return`<div class="sort-row mod-ed-row pc-${m.color}" data-drag="${m.id}" data-list="modules" style="flex-wrap:wrap">
+<span class="grip" draggable="true" data-drag="${m.id}" data-list="modules" title="Перетащить"><i data-lucide="grip-vertical"></i></span>
+<button class="row-ic" data-action="open-icon" data-kind="module" data-mid="${m.id}" title="Выбрать иконку"><i data-lucide="${m.icon}"></i></button>
+<div class="mer-main">
+<input class="field inline" data-bind="module.${m.id}.name" value="${esc(m.name)}" placeholder="Название модуля">
+<div class="mer-meta">
+<span class="mer-chip"><i data-lucide="library"></i>${m.disciplines.length} ${plural(m.disciplines.length,['дисциплина','дисциплины','дисциплин'])}</span>
+${inf.done
+?`<span class="mer-done">${inf.mg?`${letterChip(inf.mg)}<b>${inf.mg.toFixed(1)}</b>`:'<i data-lucide="check-check"></i>зачёт'}</span>`
+:`<span class="mer-prog"><span class="bar" style="--p:${inf.progress}"><i></i></span><b>${Math.round(inf.progress*100)}%</b></span>`}
+</div>
+</div>
+<div class="mer-acts">
+${arrows('modules','',m.id,i,state.modules.length)}
+<button class="icon-btn plain sm" data-action="mod-toggle" data-mid="${m.id}" title="${open?'Свернуть модуль':'Развернуть модуль'}" aria-expanded="${open}"><i data-lucide="chevron-${open?'up':'down'}"></i></button>
+<a class="icon-btn plain sm" href="#/editor/module/${m.id}" title="Открыть страницу редактора модуля"><i data-lucide="arrow-up-right"></i></a>
+<button class="icon-btn plain sm danger" data-action="del-module" data-id="${m.id}" title="Удалить модуль"><i data-lucide="trash-2"></i></button>
+</div>
+${open?`<div class="cst-sub" style="flex:1 1 100%">
+<div class="sort-list" data-sortlist="discs" data-mid="${m.id}">
+${m.disciplines.map((d,j)=>discTreeHtml(m,d,j)).join('')}
+</div>
+<button class="add-line" data-action="add-disc" data-mid="${m.id}" style="margin-top:8px" ${m.disciplines.length>=5?'disabled':''}><i data-lucide="plus"></i>${m.disciplines.length>=5?'Лимит 5 дисциплин':'Добавить дисциплину'}</button>
+<div class="cst-block" style="margin-top:8px">
+<div class="cst-head"><span class="sec-ic"><i data-lucide="flag"></i></span><input class="field inline" data-bind="proj.${m.id}.name" value="${esc(m.project.name)}" placeholder="Финальный проект">${m.project.enabled?`<span class="chip"><i data-lucide="check"></i>включён</span>`:`<span class="hint">отключён</span>`}</div>
+</div>
+</div>`:''}
+</div>`;
+}
+function discTreeHtml(m,d,j){
+  const open=ui.edTree.discs.has(m.id+'/'+d.id),done=d.items.filter(itemDone).length;
+  return`<div class="sort-row disc-ed-row pc-${d.color}" data-drag="${d.id}" data-list="discs" style="flex-wrap:wrap">
+<span class="grip" draggable="true" data-drag="${d.id}" data-list="discs" title="Перетащить"><i data-lucide="grip-vertical"></i></span>
+<button class="row-ic" data-action="open-icon" data-kind="disc" data-mid="${m.id}" data-did="${d.id}" title="Иконка дисциплины"><i data-lucide="${d.icon}"></i></button>
+<input class="field inline disc-name" data-bind="disc.${m.id}.${d.id}.name" value="${esc(d.name)}" placeholder="Название дисциплины">
+<span class="hint mono disc-count cst-meta">${done}/${d.items.length}</span>
+<div class="disc-acts cst-acts">
+${arrows('discs',`data-mid="${m.id}"`,d.id,j,m.disciplines.length)}
+<button class="icon-btn plain sm" data-action="disc-toggle" data-mid="${m.id}" data-did="${d.id}" title="${open?'Свернуть дисциплину':'Развернуть дисциплину'}" aria-expanded="${open}"><i data-lucide="chevron-${open?'up':'down'}"></i></button>
+<a class="icon-btn plain sm" href="#/editor/discipline/${m.id}/${d.id}" title="Открыть страницу редактора дисциплины"><i data-lucide="arrow-up-right"></i></a>
+<button class="icon-btn plain sm danger" data-action="del-disc" data-mid="${m.id}" data-id="${d.id}" title="Удалить дисциплину"><i data-lucide="trash-2"></i></button>
+</div>
+${open?`<div class="cst-sub" style="flex:1 1 100%">
+<div class="cst-items sort-list pc-${d.color}" data-sortlist="layout" data-mid="${m.id}" data-did="${d.id}">
+${discEntries(d).map(e=>e.kind==='section'?secEdHtml(m,d,e):itemEdHtml(m,d,e.i)).join('')}
+</div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+<button class="btn btn-soft sm" data-action="add-item" data-type="topic" data-mid="${m.id}" data-did="${d.id}"><i data-lucide="book-open"></i>Тема</button>
+<button class="btn btn-soft sm" data-action="add-item" data-type="task" data-mid="${m.id}" data-did="${d.id}"><i data-lucide="clipboard-list"></i>Задание</button>
+<button class="btn btn-soft sm" data-action="add-section" data-mid="${m.id}" data-did="${d.id}"><i data-lucide="folder-plus"></i>Раздел</button>
+</div>
+</div>`:''}
+</div>`;
+}
+function editItemModal(mid,did,iid){
+  const m=findM(mid),d=findD(m,did),i=findI(d,iid);
+  if(!m||!d||!i)return;
+  ui.expanded.add(iid);
+  openModal(`<div class="modal-head"><h3>${i.type==='topic'?'Редактирование темы':'Редактирование задания'}<div style="font-family:var(--font-body);font-weight:600;font-size:13px;color:var(--muted);margin-top:4px">${esc(m.name)} · ${esc(d.name)}</div></h3><button class="icon-btn plain sm" data-action="modal-close" aria-label="Закрыть"><i data-lucide="x"></i></button></div>
+<div class="modal-body pc-${d.color}"><div class="sort-list">${itemEdHtml(m,d,i)}</div></div>
+<div class="modal-foot"><button class="btn btn-ghost left" data-action="del-item" data-mid="${m.id}" data-did="${d.id}" data-id="${i.id}"><i data-lucide="trash-2"></i>Удалить</button><button class="btn btn-primary" data-action="modal-close">Готово</button></div>`,{type:'itemed'},true);
+  ui.focusSel=`[data-bind="item.${m.id}.${d.id}.${i.id}.name"]`;
+}
+act('mod-toggle',(btn,ds)=>{ui.edTree.mods.has(ds.mid)?ui.edTree.mods.delete(ds.mid):ui.edTree.mods.add(ds.mid);render()});
+act('disc-toggle',(btn,ds)=>{const k=ds.mid+'/'+ds.did;ui.edTree.discs.has(k)?ui.edTree.discs.delete(k):ui.edTree.discs.add(k);render()});
+act('edit-item',(btn,ds)=>editItemModal(ds.mid,ds.did,ds.id));

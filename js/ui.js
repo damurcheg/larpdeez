@@ -231,10 +231,7 @@ function renderHeader(){
   const g=gpa();
   $('#bar-actions').innerHTML=ed
     ?`${sessPillHtml()}<a class="btn btn-soft" href="#/"><i data-lucide="log-out"></i><span class="hide-s">Выйти из редактора</span></a>${themeBtn('hide-s')}${menuBtn()}`
-    :`${sessPillHtml()}<a class="gpa-pill" href="#/passport" title="Образовательный паспорт"><span class="gpa-label">GPA</span><b>${g?g.toFixed(1):'—'}</b>${g?letterChip(g):''}</a>
-<a class="icon-btn hide-s${r.name==='calendar'?' active':''}" href="#/calendar" title="Календарь" aria-label="Календарь"><i data-lucide="calendar-days"></i></a>
-<a class="icon-btn hide-s${r.name==='favorites'?' active':''}" href="#/favorites" title="Избранное" aria-label="Избранное"><i data-lucide="star"></i></a>
-<a class="icon-btn hide-s" href="#/editor" title="Редактор курса" aria-label="Редактор курса"><i data-lucide="settings-2"></i></a>${themeBtn('hide-s')}${menuBtn()}`;
+    :`${sessPillHtml()}<a class="gpa-pill gpa-score" href="#/passport" title="Образовательный паспорт"><span class="gpa-label">GPA</span><b>${g?g.toFixed(1):'—'}</b>${g?letterChip(g):''}</a>${themeBtn('hide-s')}${menuBtn()}`;
   icons();sessTickFn();
 }
 act('theme',()=>{closePopover();state.theme=state.theme==='dark'?'light':'dark';applyTheme();save();renderHeader()});

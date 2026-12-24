@@ -718,4 +718,12 @@ body.gh-locked #topbar,body.gh-locked #app,body.gh-locked .foot{visibility:hidde
   .btn-continue .bc-arrow svg{width:16px;height:16px}
   .btn-inbox{width:52px;padding:0}
   .btn-inbox .bi-label{display:none}
+  .gpa-label{display:none}
+  .gpa-pill{padding:0 9px}
 }
+
+/* GPA как компактный балл на мобилке */
+.gpa-score{gap:6px;padding:0 8px}
+.gpa-score .gpa-label{display:none}
+.gpa-score:hover{transform:none;border-color:color-mix(in srgb,var(--border) 70%,transparent);background:transparent}
+@media(hover:none){.gpa-score{cursor:default}}
