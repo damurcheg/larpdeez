@@ -1,67 +1,68 @@
-/* ===================================================================
-   LARPDEEZ — Editorial Glass / Tactile Studio
-   Мягкие скругления, деликатная глубина, 1px-границы вместо шума.
-   Файл: только дизайн-токены (светлая/тёмная темы, акценты, палитры).
-   =================================================================== */
-
-/* #region === Дизайн-токены: светлая тема (база) === */
+/* ---------- Светлая тема: тёплая бумага ---------- */
 :root{
-  /* Поверхности — тёплый бумажный тон */
-  --bg:#F6F5F1;
-  --bg2:#EDECE7;
-  --surface:#FFFFFF;
-  --surface2:#F8F7F3;
-  --surface3:#EFEFEA;
+  color-scheme:light;
 
-  /* Черннила (текст) */
-  --ink:#1C1B18;
-  --ink2:#403F3B;
-  --muted:#74736D;
-  --faint:#A6A59F;
+  /* Поверхности */
+  --bg:#F6F5F0;
+  --bg2:#ECEAE2;
+  --surface:#FDFDFB;
+  --surface2:#F7F6F0;
+  --surface3:#EFEDE5;
 
-  /* Границы: тонкие 1px, читаемые */
-  --border:#E6E5DF;
-  --border2:#D7D6CF;
-  --border3:#BCBBB3;
+  /* Чернила */
+  --ink:#1B1B18;
+  --ink2:#43433C;
+  --muted:#75756C;
+  --faint:#A6A69C;
 
-  /* Акценты курса (по умолчанию — жёлтый) */
-  --accent:#6E9F2C;
-  --accent-soft:#F0F4E2;
+  /* Границы — только 1px, без шума */
+  --border:#E7E5DC;
+  --border2:#D8D6CB;
+  --border3:#C2C0B4;
+
+  /* Стекло */
+  --glass:color-mix(in srgb,var(--surface) 74%,transparent);
+  --glass-strong:color-mix(in srgb,var(--surface) 88%,transparent);
+  --glass-border:color-mix(in srgb,var(--ink) 9%,transparent);
+  --blur:18px;
+  --blur-lg:26px;
+  --scrim:color-mix(in srgb,var(--bg) 52%,rgba(12,12,9,.52));
+  --ring:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);
+
+  /* Акцент курса по умолчанию — жёлтый */
+  --accent:#7BB41F;
+  --accent-soft:#F0F7D9;
   --acid:#B6E84A;
   --acid-ink:#1F2E08;
-  --primary-bg:#6E9F2C;
+  --primary-bg:#7BB41F;
   --primary-fg:#FBFCE8;
-  --course-accent:#6E9F2C;
-  --course-soft:#F0F4E2;
+  --course-accent:#7BB41F;
+  --course-soft:#F0F7D9;
 
-  /* Семантические цвета */
-  --danger:#C93641;
-  --danger-bg:#FBE7E9;
-  --success:#1E8A47;
-  --success-bg:#E2F1E7;
-  --warn:#A9660F;
-  --warn-bg:#F9EFDB;
-  --info:#3B5FC7;
-  --info-bg:#E7ECFA;
+  /* Семантика */
+  --danger:#D92A35;--danger-bg:#FAE7E8;
+  --success:#1E8A47;--success-bg:#E3F1E8;
+  --warn:#B3690E;--warn-bg:#F9EDD9;
+  --info:#3B5FC7;--info-bg:#E8EDFA;
 
-  /* Оценки A,B,C,D,F */
-  --gF:#C93641;--gF-bg:#FBE7E9;
-  --gD:#C05F2B;--gD-bg:#F9EADC;
-  --gC:#A6760E;--gC-bg:#F8EFD2;
+  /* Оценки */
+  --gF:#D92A35;--gF-bg:#FAE7E8;
+  --gD:#D2602A;--gD-bg:#FAE9DC;
+  --gC:#B07A0E;--gC-bg:#F8EFD2;
   --gB:#2E63C9;--gB-bg:#E5EBFB;
-  --gA:#1E8A47;--gA-bg:#E2F1E7;
+  --gA:#1E8A47;--gA-bg:#E3F1E8;
 
-  /* Тени Editorial Glass — плоские, деликатные */
-  --shadow:0 1px 2px rgba(24,22,18,.05),0 6px 20px -14px rgba(24,22,18,.14);
-  --shadow-sm:0 1px 2px rgba(24,22,18,.06);
-  --shadow-md:0 2px 4px rgba(24,22,18,.05),0 10px 28px -14px rgba(24,22,18,.16);
-  --shadow-lg:0 2px 6px rgba(24,22,18,.05),0 24px 56px -22px rgba(24,22,18,.24);
-  --shadow-xl:0 4px 12px rgba(24,22,18,.06),0 36px 80px -28px rgba(24,22,18,.30);
-  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(24,22,18,.015);
-  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),0 8px 24px -8px color-mix(in srgb,var(--accent) 38%,transparent);
+  /* Глубина — деликатная, многослойная */
+  --shadow:0 1px 2px rgba(24,24,20,.04),0 12px 32px -16px rgba(24,24,20,.14);
+  --shadow-sm:0 1px 2px rgba(24,24,20,.05),0 3px 10px -4px rgba(24,24,20,.08);
+  --shadow-md:0 2px 6px rgba(24,24,20,.05),0 14px 34px -14px rgba(24,24,20,.16);
+  --shadow-lg:0 4px 12px rgba(24,24,20,.06),0 28px 60px -22px rgba(24,24,20,.22);
+  --shadow-xl:0 8px 20px rgba(24,24,20,.08),0 44px 96px -28px rgba(24,24,20,.30);
+  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(24,24,20,.03);
+  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent),0 10px 30px -10px color-mix(in srgb,var(--accent) 40%,transparent);
 
-  /* Геометрия: крупнее и мягче — Tactile Studio */
-  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-2xl:36px;
+  /* Геометрия */
+  --r-xs:7px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-2xl:34px;
   --r-pill:999px;
 
   /* Типографика */
@@ -70,62 +71,66 @@
   --font-body:'Google Sans Text','Google Sans',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
 
-  /* Базовые размеры */
-  --header-h:64px;
+  /* Метрики */
+  --header-h:68px;
   --orb-op:.26;
-  --noise-op:.035;
-
+  --noise-op:.03;
   --day-start:480;--day-end:1380;--hour-h:48px;
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px);
   --header-total-h:calc(var(--header-h) + var(--safe-top));
 
-  /* Кривые движения */
+  /* Движение */
   --ease-out:cubic-bezier(.2,.7,.2,1);
   --ease-spring:cubic-bezier(.2,1.4,.4,1);
   --ease-snap:cubic-bezier(.2,.9,.3,1.2);
 }
-/* #endregion */
 
-/* #region === Акценты курса (4 шт., названия сохранены) === */
+/* ---------- Акценты курса · светлая ---------- */
 :root[data-accent="yellow"]{
-  --accent:#6E9F2C;--accent-soft:#F0F4E2;--acid:#B6E84A;--acid-ink:#1F2E08;
-  --primary-bg:#6E9F2C;--primary-fg:#FBFCE8;
-  --course-accent:#6E9F2C;--course-soft:#F0F4E2;
+  --accent:#7BB41F;--accent-soft:#F0F7D9;--acid:#B6E84A;--acid-ink:#1F2E08;
+  --primary-bg:#7BB41F;--primary-fg:#FBFCE8;
+  --course-accent:#7BB41F;--course-soft:#F0F7D9;
 }
 :root[data-accent="violet"]{
-  --accent:#7449E8;--accent-soft:#F2ECFD;--acid:#B388FF;--acid-ink:#2A0E63;
-  --primary-bg:#7449E8;--primary-fg:#F8F4FF;
-  --course-accent:#7449E8;--course-soft:#F2ECFD;
+  --accent:#7C3AED;--accent-soft:#F1E8FE;--acid:#B388FF;--acid-ink:#2A0E63;
+  --primary-bg:#7C3AED;--primary-fg:#F8F4FF;
+  --course-accent:#7C3AED;--course-soft:#F1E8FE;
 }
 :root[data-accent="blue"]{
-  --accent:#2A5FD8;--accent-soft:#EAF0FD;--acid:#6BA4FF;--acid-ink:#0C2456;
-  --primary-bg:#2A5FD8;--primary-fg:#F4F8FF;
-  --course-accent:#2A5FD8;--course-soft:#EAF0FD;
+  --accent:#2563EB;--accent-soft:#E7EEFD;--acid:#6BA4FF;--acid-ink:#0C2456;
+  --primary-bg:#2563EB;--primary-fg:#F4F8FF;
+  --course-accent:#2563EB;--course-soft:#E7EEFD;
 }
 :root[data-accent="red"]{
-  --accent:#C93641;--accent-soft:#FBEDEF;--acid:#FF6B72;--acid-ink:#3F0608;
-  --primary-bg:#C93641;--primary-fg:#FEF4F4;
-  --course-accent:#C93641;--course-soft:#FBEDEF;
+  --accent:#DC2626;--accent-soft:#FCE7E8;--acid:#FF6B72;--acid-ink:#3F0608;
+  --primary-bg:#DC2626;--primary-fg:#FEF4F4;
+  --course-accent:#DC2626;--course-soft:#FCE7E8;
 }
-/* #endregion */
 
-/* #region === Тёмная тема (тёплая нейтральная) === */
+/* ---------- Тёмная тема: нейтральный графит ---------- */
 [data-theme="dark"]{
-  --bg:#111110;
-  --bg2:#191918;
-  --surface:#1E1E1C;
-  --surface2:#242422;
-  --surface3:#2B2B29;
+  color-scheme:dark;
 
-  --ink:#F2F1EC;
-  --ink2:#C6C5BE;
-  --muted:#88877F;
-  --faint:#5B5A54;
+  --bg:#0B0B0D;
+  --bg2:#131316;
+  --surface:#17171A;
+  --surface2:#1D1D21;
+  --surface3:#232328;
 
-  --border:#2A2A27;
-  --border2:#383834;
-  --border3:#4C4C47;
+  --ink:#F4F4F1;
+  --ink2:#C9C9C3;
+  --muted:#8B8B84;
+  --faint:#5C5C56;
+
+  --border:#26262B;
+  --border2:#333339;
+  --border3:#47474E;
+
+  --glass:color-mix(in srgb,var(--surface) 68%,transparent);
+  --glass-strong:color-mix(in srgb,var(--surface) 84%,transparent);
+  --glass-border:color-mix(in srgb,var(--ink) 12%,transparent);
+  --scrim:color-mix(in srgb,var(--bg) 46%,rgba(0,0,0,.6));
 
   --danger:#F26872;--danger-bg:#3B2024;
   --success:#5BC77E;--success-bg:#1B2E22;
@@ -138,16 +143,18 @@
   --gB:#8AA0F2;--gB-bg:#242C48;
   --gA:#5BC77E;--gA-bg:#1B2E22;
 
-  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px -14px rgba(0,0,0,.7);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 32px -14px rgba(0,0,0,.72);
   --shadow-sm:0 1px 2px rgba(0,0,0,.55);
-  --shadow-md:0 2px 6px rgba(0,0,0,.55),0 10px 24px -12px rgba(0,0,0,.75);
-  --shadow-lg:0 4px 10px rgba(0,0,0,.55),0 28px 60px -22px rgba(0,0,0,.85);
-  --shadow-xl:0 8px 16px rgba(0,0,0,.65),0 40px 90px -26px rgba(0,0,0,.92);
-  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.045),inset 0 -1px 0 rgba(0,0,0,.35);
-  --orb-op:.11;--noise-op:.045;
+  --shadow-md:0 2px 6px rgba(0,0,0,.55),0 14px 34px -14px rgba(0,0,0,.78);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.55),0 30px 64px -22px rgba(0,0,0,.86);
+  --shadow-xl:0 8px 20px rgba(0,0,0,.65),0 48px 100px -28px rgba(0,0,0,.92);
+  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.04),inset 0 -1px 0 rgba(0,0,0,.35);
+
+  --orb-op:.12;
+  --noise-op:.045;
 }
 
-/* Тёмная тема — акценты курса (свежие значения) */
+/* ---------- Акценты курса · тёмная ---------- */
 [data-theme="dark"][data-accent="yellow"]{
   --accent:#B6E84A;--accent-soft:#1E2810;--acid:#B6E84A;--acid-ink:#1A2208;
   --primary-bg:#B6E84A;--primary-fg:#1A2208;
@@ -168,26 +175,87 @@
   --primary-bg:#FF6B72;--primary-fg:#3F0608;
   --course-accent:#FF6B72;--course-soft:#341518;
 }
-/* #endregion */
 
-/* #region === Палитра сущностей (19 токенов .pc-* сохранены) === */
+/* ---------- Палитры сущностей · светлая (19) ---------- */
 .pc-gray{--pc-bg:#EEEEE9;--pc-border:#DCDCD3;--pc-text:#5A564E;--pc-accent:#7B776C}
 .pc-wine{--pc-bg:#F7E6E7;--pc-border:#E9C7CA;--pc-text:#8E2F3F;--pc-accent:#AE3F50}
 .pc-coral{--pc-bg:#FBEAE0;--pc-border:#F1C9B4;--pc-text:#B04019;--pc-accent:#DC5624}
 .pc-yellow{--pc-bg:#F8EFD2;--pc-border:#E9D49A;--pc-text:#855C0B;--pc-accent:#C09012}
 .pc-green{--pc-bg:#E5F1E5;--pc-border:#C0DCC3;--pc-text:#276433;--pc-accent:#448E54}
 .pc-azure{--pc-bg:#E2EFF4;--pc-border:#BEDBE7;--pc-text:#1C6680;--pc-accent:#2A8AAA}
-.pc-mint{--pc-bg:#E0F3EB;--pc-border:#BEDDC9;--pc-text:#1B7549;--pc-accent:#3A9E6C}
-.pc-blue{--pc-bg:#E5EBF9;--pc-border:#C3D2EF;--pc-text:#2E4DB0;--pc-accent:#4570C9}
-.pc-pink{--pc-bg:#F8E7F0;--pc-border:#EBC9DE;--pc-text:#A03071;--pc-accent:#C15A9E}
-.pc-purple{--pc-bg:#EFE8F7;--pc-border:#D9C6EC;--pc-text:#633FA0;--pc-accent:#7E5BC0}
-.pc-rose{--pc-bg:#FBE6EC;--pc-border:#EFC2D0;--pc-text:#A8334F;--pc-accent:#C25672}
-.pc-scarlet{--pc-bg:#FBE6E4;--pc-border:#EFC0BA;--pc-text:#A62419;--pc-accent:#C44634}
-.pc-amber{--pc-bg:#FAEDDA;--pc-border:#E8D0A6;--pc-text:#8A540A;--pc-accent:#B87A17}
-.pc-lime{--pc-bg:#EDF4D6;--pc-border:#D3E2AC;--pc-text:#56740A;--pc-accent:#719223}
-.pc-indigo{--pc-bg:#E7E8F8;--pc-border:#C6CAF0;--pc-text:#3B3BB0;--pc-accent:#5658CE}
-.pc-teal{--pc-bg:#DDFBF6;--pc-border:#B9E2DA;--pc-text:#189A90;--pc-accent:#27B0A5}
-.pc-brown{--pc-bg:#F1E9DF;--pc-border:#DEC9B0;--pc-text:#734820;--pc-accent:#96683A}
-.pc-slate{--pc-bg:#E8EBF0;--pc-border:#C8CFDA;--pc-text:#42505E;--pc-accent:#5B6B7C}
-.pc-magenta{--pc-bg:#F7E5F4;--pc-border:#E2BDDA;--pc-text:#97278D;--pc-accent:#B54EA9}
-/* #endregion */
+.pc-blue{--pc-bg:#E5EBF9;--pc-border:#C5D0F1;--pc-text:#2E4DB0;--pc-accent:#4867D6}
+.pc-pink{--pc-bg:#F8E7F0;--pc-border:#EDC6DC;--pc-text:#A03071;--pc-accent:#CB4A91}
+.pc-purple{--pc-bg:#EFE8F7;--pc-border:#D8C8EF;--pc-text:#633FA0;--pc-accent:#8760C5}
+.pc-scarlet{--pc-bg:#FBE6E4;--pc-border:#F0C6C0;--pc-text:#A62419;--pc-accent:#D63F33}
+.pc-amber{--pc-bg:#FAEDDA;--pc-border:#EDD2A6;--pc-text:#8A540A;--pc-accent:#C57E18}
+.pc-mint{--pc-bg:#E2F3EB;--pc-border:#BCE3D0;--pc-text:#1B7549;--pc-accent:#2FA066}
+.pc-turquoise{--pc-bg:#E0F3F0;--pc-border:#BADFDC;--pc-text:#136962;--pc-accent:#1F9A8C}
+.pc-slate{--pc-bg:#E8EBF0;--pc-border:#C8D2DB;--pc-text:#42505E;--pc-accent:#5C6B7C}
+.pc-brown{--pc-bg:#F1E9DF;--pc-border:#DEC9B2;--pc-text:#734820;--pc-accent:#925E2A}
+.pc-rose{--pc-bg:#FBE6EC;--pc-border:#F0C4D1;--pc-text:#A8334F;--pc-accent:#D85A7C}
+.pc-lime{--pc-bg:#EDF4D6;--pc-border:#D3E3A4;--pc-text:#56740A;--pc-accent:#79A017}
+.pc-indigo{--pc-bg:#E7E8F8;--pc-border:#C9C9EF;--pc-text:#3B3BB0;--pc-accent:#5255D2}
+.pc-magenta{--pc-bg:#F7E5F4;--pc-border:#E6C0E2;--pc-text:#97278D;--pc-accent:#BF44B0}
+
+/* ---------- Палитры сущностей · тёмная ---------- */
+[data-theme="dark"] .pc-gray{--pc-bg:#252622;--pc-border:#3E3D36;--pc-text:#B6B2A6;--pc-accent:#9D998D}
+[data-theme="dark"] .pc-wine{--pc-bg:#32212A;--pc-border:#5A303B;--pc-text:#E4A4AD;--pc-accent:#D26C79}
+[data-theme="dark"] .pc-coral{--pc-bg:#332420;--pc-border:#5F362A;--pc-text:#F1AD8D;--pc-accent:#E68150}
+[data-theme="dark"] .pc-yellow{--pc-bg:#2F2816;--pc-border:#5A4A21;--pc-text:#E8C979;--pc-accent:#DBAF3D}
+[data-theme="dark"] .pc-green{--pc-bg:#1E2A21;--pc-border:#34503D;--pc-text:#9FD1A9;--pc-accent:#67B57B}
+[data-theme="dark"] .pc-azure{--pc-bg:#1B292F;--pc-border:#2F5260;--pc-text:#94CEDE;--pc-accent:#56AAC5}
+[data-theme="dark"] .pc-blue{--pc-bg:#1F243A;--pc-border:#364269;--pc-text:#AAB9F1;--pc-accent:#7C94E9}
+[data-theme="dark"] .pc-pink{--pc-bg:#2F1D2A;--pc-border:#5A3248;--pc-text:#F0AACC;--pc-accent:#DF77AC}
+[data-theme="dark"] .pc-purple{--pc-bg:#271F35;--pc-border:#483865;--pc-text:#C7AFF1;--pc-accent:#A684DF}
+[data-theme="dark"] .pc-scarlet{--pc-bg:#341F1E;--pc-border:#60322E;--pc-text:#F2A79E;--pc-accent:#E56A5D}
+[data-theme="dark"] .pc-amber{--pc-bg:#34281A;--pc-border:#5E481F;--pc-text:#EFC488;--pc-accent:#E0A04C}
+[data-theme="dark"] .pc-mint{--pc-bg:#1C2C25;--pc-border:#2F5443;--pc-text:#96D8B6;--pc-accent:#5BC48E}
+[data-theme="dark"] .pc-turquoise{--pc-bg:#1A2C2A;--pc-border:#2E5450;--pc-text:#8FD6CD;--pc-accent:#4DBFB2}
+[data-theme="dark"] .pc-slate{--pc-bg:#22262C;--pc-border:#3A424C;--pc-text:#AEB9C6;--pc-accent:#8B9AAB}
+[data-theme="dark"] .pc-brown{--pc-bg:#2F261A;--pc-border:#56422B;--pc-text:#D9B58C;--pc-accent:#B98A54}
+[data-theme="dark"] .pc-rose{--pc-bg:#2F1D29;--pc-border:#5A3142;--pc-text:#F0A9BE;--pc-accent:#E27D9B}
+[data-theme="dark"] .pc-lime{--pc-bg:#283016;--pc-border:#485522;--pc-text:#C8DE8A;--pc-accent:#A4C24A}
+[data-theme="dark"] .pc-indigo{--pc-bg:#21213A;--pc-border:#3A3A65;--pc-text:#B3B3F2;--pc-accent:#8A8CE8}
+[data-theme="dark"] .pc-magenta{--pc-bg:#311E30;--pc-border:#5A3258;--pc-text:#EBA9E4;--pc-accent:#D573CA}
+
+/* ---------- data-ctx: интерфейс окрашивается цветом модуля · светлая ---------- */
+:root[data-ctx="gray"]{--accent:#5A564E;--accent-soft:#EEEEE9;--primary-bg:#5A564E;--primary-fg:#FFFFFF}
+:root[data-ctx="wine"]{--accent:#8E2F3F;--accent-soft:#F7E6E7;--primary-bg:#8E2F3F;--primary-fg:#FFFFFF}
+:root[data-ctx="coral"]{--accent:#B04019;--accent-soft:#FBEAE0;--primary-bg:#B04019;--primary-fg:#FFFFFF}
+:root[data-ctx="yellow"]{--accent:#855C0B;--accent-soft:#F8EFD2;--primary-bg:#855C0B;--primary-fg:#FFFFFF}
+:root[data-ctx="green"]{--accent:#276433;--accent-soft:#E5F1E5;--primary-bg:#276433;--primary-fg:#FFFFFF}
+:root[data-ctx="azure"]{--accent:#1C6680;--accent-soft:#E2EFF4;--primary-bg:#1C6680;--primary-fg:#FFFFFF}
+:root[data-ctx="blue"]{--accent:#2E4DB0;--accent-soft:#E5EBF9;--primary-bg:#2E4DB0;--primary-fg:#FFFFFF}
+:root[data-ctx="pink"]{--accent:#A03071;--accent-soft:#F8E7F0;--primary-bg:#A03071;--primary-fg:#FFFFFF}
+:root[data-ctx="purple"]{--accent:#633FA0;--accent-soft:#EFE8F7;--primary-bg:#633FA0;--primary-fg:#FFFFFF}
+:root[data-ctx="scarlet"]{--accent:#A62419;--accent-soft:#FBE6E4;--primary-bg:#A62419;--primary-fg:#FFFFFF}
+:root[data-ctx="amber"]{--accent:#8A540A;--accent-soft:#FAEDDA;--primary-bg:#8A540A;--primary-fg:#FFFFFF}
+:root[data-ctx="mint"]{--accent:#1B7549;--accent-soft:#E2F3EB;--primary-bg:#1B7549;--primary-fg:#FFFFFF}
+:root[data-ctx="turquoise"]{--accent:#136962;--accent-soft:#E0F3F0;--primary-bg:#136962;--primary-fg:#FFFFFF}
+:root[data-ctx="slate"]{--accent:#42505E;--accent-soft:#E8EBF0;--primary-bg:#42505E;--primary-fg:#FFFFFF}
+:root[data-ctx="brown"]{--accent:#734820;--accent-soft:#F1E9DF;--primary-bg:#734820;--primary-fg:#FFFFFF}
+:root[data-ctx="rose"]{--accent:#A8334F;--accent-soft:#FBE6EC;--primary-bg:#A8334F;--primary-fg:#FFFFFF}
+:root[data-ctx="lime"]{--accent:#56740A;--accent-soft:#EDF4D6;--primary-bg:#56740A;--primary-fg:#FFFFFF}
+:root[data-ctx="indigo"]{--accent:#3B3BB0;--accent-soft:#E7E8F8;--primary-bg:#3B3BB0;--primary-fg:#FFFFFF}
+:root[data-ctx="magenta"]{--accent:#97278D;--accent-soft:#F7E5F4;--primary-bg:#97278D;--primary-fg:#FFFFFF}
+
+/* ---------- data-ctx · тёмная ---------- */
+[data-theme="dark"][data-ctx="gray"]{--accent:#B6B2A6;--accent-soft:#252622;--primary-bg:#9D998D;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="wine"]{--accent:#E4A4AD;--accent-soft:#32212A;--primary-bg:#D26C79;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="coral"]{--accent:#F1AD8D;--accent-soft:#332420;--primary-bg:#E68150;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="yellow"]{--accent:#E8C979;--accent-soft:#2F2816;--primary-bg:#DBAF3D;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="green"]{--accent:#9FD1A9;--accent-soft:#1E2A21;--primary-bg:#67B57B;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="azure"]{--accent:#94CEDE;--accent-soft:#1B292F;--primary-bg:#56AAC5;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="blue"]{--accent:#AAB9F1;--accent-soft:#1F243A;--primary-bg:#7C94E9;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="pink"]{--accent:#F0AACC;--accent-soft:#2F1D2A;--primary-bg:#DF77AC;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="purple"]{--accent:#C7AFF1;--accent-soft:#271F35;--primary-bg:#A684DF;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="scarlet"]{--accent:#F2A79E;--accent-soft:#341F1E;--primary-bg:#E56A5D;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="amber"]{--accent:#EFC488;--accent-soft:#34281A;--primary-bg:#E0A04C;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="mint"]{--accent:#96D8B6;--accent-soft:#1C2C25;--primary-bg:#5BC48E;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="turquoise"]{--accent:#8FD6CD;--accent-soft:#1A2C2A;--primary-bg:#4DBFB2;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="slate"]{--accent:#AEB9C6;--accent-soft:#22262C;--primary-bg:#8B9AAB;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="brown"]{--accent:#D9B58C;--accent-soft:#2F261A;--primary-bg:#B98A54;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="rose"]{--accent:#F0A9BE;--accent-soft:#2F1D29;--primary-bg:#E27D9B;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="lime"]{--accent:#C8DE8A;--accent-soft:#283016;--primary-bg:#A4C24A;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="indigo"]{--accent:#B3B3F2;--accent-soft:#21213A;--primary-bg:#8A8CE8;--primary-fg:#0E0F12}
+[data-theme="dark"][data-ctx="magenta"]{--accent:#EBA9E4;--accent-soft:#311E30;--primary-bg:#D573CA;--primary-fg:#0E0F12}
