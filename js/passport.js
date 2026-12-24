@@ -142,6 +142,7 @@ function levelCardHtml(){
 }
 
 /* ---------- Первый блок паспорта: ID-карта актуальной структуры ---------- */
+/* ---------- Первый блок паспорта: ID-карта ---------- */
 function passportHeroHtml(g,allGrades,pr){
   const gp=g?Math.round(g/5*100):0;
   const gradeLetter=g?letterChip(g):'';
@@ -157,7 +158,8 @@ function passportHeroHtml(g,allGrades,pr){
 <span class="psh-course"><i data-lucide="book-open"></i><span>${esc(state.course.name)||'Мой курс'}</span></span>
 </div>
 <div class="psh-body">
-<div class="psh-id"><span class="psh-av" style="--gp:${gp}">${avatarHtml(76)}</span><span class="psh-av-status">в сети</span></div>
+<div class="psh-top">
+<div class="psh-id"><span class="psh-av" style="--gp:${gp}">${avatarHtml(76)}<span class="psh-av-dot" title="в сети"></span></span></div>
 <div class="psh-meta">
 <h2 class="psh-name">${esc(pr.name)||'Студент'}</h2>
 <div class="psh-sub">
@@ -174,6 +176,7 @@ ${pr.bio?`<p class="psh-bio">${esc(pr.bio)}</p>`:''}
 </div>
 </div>
 <div class="psh-gpa"><span class="lbl">GPA</span><span class="psh-gpa-row"><b>${g?g.toFixed(1):'—'}</b>${gradeLetter}</span><small>${gradesLbl}</small></div>
+</div>
 <div class="psh-foot"><a class="btn btn-primary b-btn-journal" href="#/journal"><i data-lucide="notebook-pen"></i>Журнал оценок</a><a class="btn btn-soft" href="#/editor"><i data-lucide="pencil"></i>Профиль</a><span class="psh-code" aria-hidden="true"></span></div>
 </div></div>`;
 }

@@ -7,7 +7,7 @@
 .b-duo{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .b-duo .b-chart,.b-duo .b-mods{grid-column:auto;min-width:0}
 
-/* ---------- ID-карта паспорта (обновлённая композиция) ---------- */
+/* ---------- ID-карта паспорта: гибкая композиция без ломких гридов ---------- */
 .psh{padding:0;overflow:hidden;border-color:var(--border2)}
 .psh-cover{
   height:96px;position:relative;
@@ -45,12 +45,11 @@
 }
 .psh-course svg{width:13px;height:13px;color:var(--accent);flex:none}
 .psh-course span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.psh-body{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-  grid-template-areas:"av meta gpa" "foot foot foot";
-  gap:16px 22px;align-items:center;padding:22px 26px 20px;position:relative;
-}
-.psh-id{grid-area:av;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:-48px}
+
+/* Тело: колонка из двух рядов — переносы только предсказуемые */
+.psh-body{display:flex;flex-direction:column;gap:16px;padding:0 26px 22px;position:relative}
+.psh-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.psh-id{flex:none;margin-top:-34px;display:flex;align-items:flex-end}
 .psh-av{
   position:relative;flex:none;padding:4px;border-radius:50%;
   background:var(--surface);box-shadow:var(--shadow),var(--shadow-inset);isolation:isolate;
@@ -59,19 +58,15 @@
   content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1;
   background:conic-gradient(var(--acid) calc(var(--gp,0)*1%),var(--border) 0);
 }
-.psh-av-status{
-  display:inline-flex;align-items:center;gap:5px;
-  font-family:var(--font-mono);font-size:9.5px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+.psh-av-dot{
+  position:absolute;right:3px;bottom:5px;width:15px;height:15px;border-radius:50%;
+  background:var(--success);border:3px solid var(--surface);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--success) 25%,transparent);
 }
-.psh-av-status::before{
-  content:'';width:6px;height:6px;border-radius:50%;background:var(--success);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 18%,transparent);
-}
-.psh-meta{grid-area:meta;min-width:0;display:flex;flex-direction:column;gap:8px;align-self:center}
+.psh-meta{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:10px}
 .psh-name{
   font-family:var(--font-display);font-weight:900;font-size:clamp(20px,2.8vw,26px);
-  letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;
+  letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere;
 }
 .psh-sub{display:flex;gap:6px;flex-wrap:wrap}
 .psh-sub .psh-lv{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent)}
@@ -80,11 +75,11 @@
 .psh-stats .chip{background:var(--surface2);border-color:var(--border);color:var(--ink2)}
 .psh-stats .chip.hot{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 30%,transparent);color:var(--warn)}
 .psh-gpa{
-  grid-area:gpa;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
-  padding:16px 18px;border:1px solid var(--border);border-radius:18px;
+  flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  padding:14px 18px;border:1px solid var(--border);border-radius:18px;
   background:linear-gradient(160deg,var(--surface2),var(--surface));
   box-shadow:var(--shadow-sm),var(--shadow-inset);
-  position:relative;overflow:hidden;min-width:116px;
+  position:relative;overflow:hidden;min-width:120px;
 }
 .psh-gpa::after{
   content:'';position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;
@@ -93,12 +88,12 @@
 }
 .psh-gpa .lbl{margin:0;position:relative}
 .psh-gpa-row{display:flex;align-items:center;gap:8px;position:relative}
-.psh-gpa b{font-family:var(--font-display);font-weight:900;font-size:clamp(34px,5vw,44px);line-height:1;letter-spacing:-.04em}
-.psh-gpa .letter{height:28px;min-width:28px;font-size:15px;border-radius:9px}
+.psh-gpa b{font-family:var(--font-display);font-weight:900;font-size:clamp(30px,4vw,40px);line-height:1;letter-spacing:-.04em}
+.psh-gpa .letter{height:26px;min-width:26px;font-size:14px;border-radius:8px}
 .psh-gpa small{font-family:var(--font-mono);font-size:10px;color:var(--muted);position:relative}
 .psh-foot{
-  grid-area:foot;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  border-top:1px dashed var(--border);padding-top:16px;margin-top:2px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border-top:1px dashed var(--border);padding-top:16px;
 }
 .psh-foot .btn{height:42px;border-radius:13px}
 .psh-code{
@@ -310,17 +305,19 @@ button.hy-cell:hover{outline:2px solid var(--accent);outline-offset:1px;transfor
   .stat-tile b{font-size:clamp(16px,4.8vw,20px);overflow-wrap:anywhere}
   .stat-tile span{font-size:11px;line-height:1.35;display:block}
   .b-duo{grid-template-columns:1fr;gap:12px}
-  .psh-body{
-    grid-template-columns:auto minmax(0,1fr);
-    grid-template-areas:"av meta" "gpa gpa" "foot foot";
-    gap:12px 16px;padding:18px 16px 16px;
+  .psh-body{padding:0 16px 16px;gap:12px}
+  .psh-top{gap:12px 14px}
+  .psh-id{margin-top:-30px}
+  .psh-meta{flex-basis:170px;padding-top:6px}
+  .psh-gpa{
+    flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;
+    text-align:left;min-width:0;padding:12px 16px;gap:12px;
   }
-  .psh-id{margin-top:-34px}
-  .psh-course{right:12px;bottom:12px;max-width:70%}
-  .psh-gpa{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;text-align:left}
-  .psh-gpa-row{flex:0 0 auto}
-  .psh-foot .btn{flex:1}
+  .psh-gpa b{font-size:30px}
+  .psh-foot .btn{flex:1;height:44px}
   .psh-code{display:none}
+  .psh-tag{top:12px;left:16px;letter-spacing:.14em}
+  .psh-course{right:12px;bottom:12px;max-width:64%;height:26px}
   .jr-scroll{max-height:none}
   .jr td{padding:5px 3px}
   .jr-cell{width:31px;height:29px}
