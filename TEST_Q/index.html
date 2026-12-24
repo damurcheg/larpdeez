@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-accent="yellow">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="larpdeez — личное учебное пространство: курс, оценки, календарь и образовательный паспорт.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="larpdeez">
+<title>larpdeez</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<script>
+/* Ранняя установка темы и акцента — без вспышки светлого фона до загрузки state */
+(function(){try{
+  var t=null,a=null,raw=localStorage.getItem('larpdeez-data');
+  if(raw){var p=JSON.parse(raw);
+    if(p&&(p.theme==='dark'||p.theme==='light'))t=p.theme;
+    if(p&&p.course&&typeof p.course.accent==='string')a=p.course.accent;
+  }
+  if(!t)t=localStorage.getItem('larpdeez-theme')||localStorage.getItem('studyspace-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  var root=document.documentElement;
+  root.dataset.theme=t;
+  if(a&&['yellow','violet','blue','red'].indexOf(a)>=0)root.dataset.accent=a;
+  if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#0B0B0D';}
+}catch(e){}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Google+Sans:wght@400;500;600;700;800&family=Google+Sans+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Слои стилей: токены → каркас → компоненты → экраны -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/passport.css">
+<link rel="stylesheet" href="css/achievements.css">
+
+<script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+
+<header id="topbar">
+  <div class="container bar" id="topbar-bar">
+    <a class="brand" href="#/" aria-label="larpdeez — на главную">
+      <img class="brand-logo" src="assets/app.png" alt="" width="38" height="38">
+      <span class="brand-name">larpdeez</span>
+    </a>
+    <div class="hsearch" id="hsearch">
+      <span class="hs-ic"><i data-lucide="search"></i></span>
+      <input id="hs-input" class="hs-input" type="search" inputmode="search" enterkeyhint="search"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="Поиск по курсу" aria-label="Поиск">
+      <button class="hs-clear" id="hs-clear" data-action="s-clear" type="button" aria-label="Очистить" hidden><i data-lucide="x"></i></button>
+    </div>
+    <nav id="bar-actions" aria-label="Основные действия"></nav>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<footer class="container foot" id="foot">larpdeez · данные зашифрованы, синхронизация с GitHub · <a href="#/editor">экспорт и импорт</a></footer>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+<div class="hs-drop" id="hs-drop" aria-label="Результаты поиска"></div>
+<input type="file" id="file-import" accept=".json,application/json" hidden>
+<noscript><div style="padding:100px 24px;text-align:center">Для работы larpdeez нужен включённый JavaScript.</div></noscript>
+
+<!-- Порядок важен: core → ui → экраны → github → app (роутер, делегирование, init) -->
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/course.js"></script>
+<script src="js/editors.js"></script>
+<script src="js/passport.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/inbox.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/search.js"></script>
+<script src="js/github.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

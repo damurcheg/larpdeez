@@ -1,364 +1,160 @@
-/* Views: home, passport, achievements, editor & search dropdown */
-(function (w) {
-  'use strict';
-
-  const { esc, getAllLucideIcons } = w.AppCore;
-
-  const RARITY_LABELS = {
-    common: 'Базовая',
-    rare: 'Редкая',
-    epic: 'Эпическая',
-    legendary: 'Легендарная',
-    holo: 'Голографическая'
-  };
-
-  function renderTopbar(route) {
-    const nav = document.getElementById('bar-actions');
-    const isDark = w.AppCore.state.data.meta.theme === 'dark';
-    nav.innerHTML = `
-      <a class="btn btn-ghost ${route === '/' ? 'is-active' : ''}" href="#/">Главная</a>
-      <a class="btn btn-ghost ${route === '/passport' ? 'is-active' : ''}" href="#/passport">Паспорт</a>
-      <a class="btn btn-ghost ${route === '/achievements' ? 'is-active' : ''}" href="#/achievements">Награды</a>
-      <a class="btn btn-ghost ${route === '/editor' ? 'is-active' : ''}" href="#/editor">Редактор</a>
-      <button class="btn btn-icon" type="button" data-action="toggle-theme" aria-label="Сменить тему" title="${isDark ? 'Светлая тема' : 'Тёмная тема'}">
-        <i data-lucide="${isDark ? 'sun' : 'moon'}"></i>
-      </button>
-    `;
-    w.AppCore.refreshIcons(nav);
-  }
-
-  function renderHome(data) {
-    const unlockedCount = data.achievements.filter((a) => a.unlocked).length;
-    const avgProgress = data.passport.tracks.length
-      ? Math.round(data.passport.tracks.reduce((s, t) => s + Number(t.progress || 0), 0) / data.passport.tracks.length)
-      : 0;
-
-    return `
-      <section class="hero">
-        <div class="avatar-wrap">
-          <img src="${esc(data.profile.avatar)}" alt="${esc(data.profile.name)}">
-        </div>
-        <div>
-          <div class="hero-kicker">
-            <i data-lucide="sparkles"></i>
-            <span>${esc(data.profile.role)} · ${esc(data.profile.location)}</span>
-          </div>
-          <h1 class="hero-title">${esc(data.profile.name)}</h1>
-          <p class="hero-bio">${esc(data.profile.bio)}</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#/passport"><i data-lucide="graduation-cap"></i>Паспорт</a>
-          <a class="btn" href="#/achievements"><i data-lucide="award"></i>Награды</a>
-        </div>
-      </section>
-
-      <section class="grid-3">
-        <div class="surface">
-          <div class="kpi-val">${esc(data.passport.summary.program)}</div>
-          <div class="kpi-lbl">${esc(data.passport.summary.stage)}</div>
-        </div>
-        <div class="surface">
-          <div class="kpi-val mono">${avgProgress}%</div>
-          <div class="kpi-lbl">Средний прогресс по трекам</div>
-        </div>
-        <div class="surface">
-          <div class="kpi-val mono">${unlockedCount} / ${data.achievements.length}</div>
-          <div class="kpi-lbl">Открыто достижений</div>
-        </div>
-      </section>
-
-      <section class="passport-block">
-        <div class="passport-head">
-          <h2 class="passport-title">Активные треки</h2>
-          <a class="btn btn-ghost" href="#/passport">Все разделы <i data-lucide="arrow-right"></i></a>
-        </div>
-        <div class="grid-2">
-          ${data.passport.tracks.map((t) => `
-            <div class="surface">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-                <strong>${esc(t.title)}</strong>
-                <span class="mono" style="color:var(--ink-3);">${esc(t.code)} · ${Number(t.progress || 0)}%</span>
-              </div>
-              <p style="margin:8px 0 0;color:var(--ink-2);font-size:13.5px;">${esc(t.note)}</p>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    `;
-  }
-
-  function renderPassport(data) {
-    const s = data.passport.summary;
-    return `
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">Образовательный паспорт</h1>
-          <p class="page-sub">Академический профиль, учебные треки и ключевые работы.</p>
-        </div>
-        <a class="btn btn-primary" href="#/editor"><i data-lucide="sliders-horizontal"></i>Редактировать</a>
-      </div>
-
-      <section class="surface passport-block">
-        <div class="passport-head">
-          <h2 class="passport-title">Базовая информация</h2>
-          <span class="tag mono">${esc(s.period)}</span>
-        </div>
-        <div class="grid-2">
-          <div>
-            <div class="kpi-lbl">Вуз</div>
-            <div style="font-weight:600;margin-top:2px;">${esc(s.university)}</div>
-          </div>
-          <div>
-            <div class="kpi-lbl">Направление и ступень</div>
-            <div style="font-weight:600;margin-top:2px;">${esc(s.program)} · ${esc(s.stage)}</div>
-          </div>
-        </div>
-        <p style="margin:0;color:var(--ink-2);">${esc(s.focus)}</p>
-      </section>
-
-      <section class="passport-block">
-        <div class="passport-head">
-          <h2 class="passport-title">Дисциплины и треки</h2>
-        </div>
-        <div class="grid-2">
-          ${data.passport.tracks.map((t) => `
-            <div class="surface">
-              <div style="display:flex;justify-content:space-between;gap:10px;">
-                <strong>${esc(t.title)}</strong>
-                <span class="mono">${Number(t.progress || 0)}%</span>
-              </div>
-              <div style="height:8px;border-radius:999px;background:var(--bg-sunken);margin:12px 0;overflow:hidden;">
-                <div style="height:100%;width:${Math.max(0, Math.min(100, Number(t.progress || 0)))}%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
-              </div>
-              <p style="margin:0;color:var(--ink-2);font-size:13.5px;">${esc(t.note)}</p>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <section class="passport-block">
-        <div class="passport-head">
-          <h2 class="passport-title">Работы и проекты</h2>
-        </div>
-        <div class="grid-3">
-          ${data.passport.projects.map((p) => `
-            <div class="surface">
-              <span class="tag">${esc(p.tag)}</span>
-              <h3 style="margin:12px 0 6px;font-size:16px;">${esc(p.title)}</h3>
-              <div style="color:var(--ink-2);font-size:13.5px;">${esc(p.kind)}</div>
-              <div class="mono" style="color:var(--ink-3);font-size:12px;margin-top:10px;">${esc(p.date)}</div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    `;
-  }
-
-  function renderAchievements(data) {
-    return `
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">Достижения</h1>
-          <p class="page-sub">Объёмные медали с гранями редкости и настраиваемыми иконками.</p>
-        </div>
-        <button class="btn btn-primary" type="button" data-action="ach-new"><i data-lucide="plus"></i>Добавить</button>
-      </div>
-
-      <section class="ach-grid">
-        ${data.achievements.map((a) => {
-          const rarity = ['common', 'rare', 'epic', 'legendary', 'holo'].includes(a.rarity) ? a.rarity : 'common';
-          return `
-            <article class="ach-card ach-rarity-${rarity} ${a.unlocked ? '' : 'is-locked'}" data-ach-id="${esc(a.id)}">
-              <div class="ach-medal" aria-hidden="true">
-                <div class="ach-medal-inner">
-                  <i data-lucide="${esc(a.icon || 'award')}"></i>
-                </div>
-              </div>
-              <div>
-                <h2 class="ach-title">${esc(a.title)}</h2>
-                <p class="ach-desc">${esc(a.desc)}</p>
-              </div>
-              <div class="ach-meta">
-                <span>${esc(RARITY_LABELS[rarity])}</span>
-                ${a.unlocked ? '· открыто' : '· закрыто'}
-              </div>
-              <div style="display:flex;gap:8px;margin-top:auto;">
-                <button class="btn" type="button" data-action="ach-toggle" data-id="${esc(a.id)}">${a.unlocked ? 'Скрыть' : 'Открыть'}</button>
-                <button class="btn btn-icon" type="button" data-action="ach-edit" data-id="${esc(a.id)}" aria-label="Изменить"><i data-lucide="pencil"></i></button>
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </section>
-    `;
-  }
-
-  function renderEditor(data) {
-    const accent = data.meta.accent || 'yellow';
-    const accents = [
-      { id: 'yellow', label: 'Янтарь' },
-      { id: 'cobalt', label: 'Кобальт' },
-      { id: 'emerald', label: 'Изумруд' },
-      { id: 'coral', label: 'Коралл' }
-    ];
-    return `
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">Редактор и настройки</h1>
-          <p class="page-sub">Акценты, профиль, образовательный паспорт и локальные бэкапы.</p>
-        </div>
-        <div class="hero-actions">
-          <button class="btn" type="button" data-action="export-json"><i data-lucide="download"></i>Экспорт JSON</button>
-          <button class="btn" type="button" data-action="import-json"><i data-lucide="upload"></i>Импорт JSON</button>
-          <button class="btn btn-ghost" type="button" data-action="reset-all"><i data-lucide="rotate-ccw"></i>Сброс</button>
-        </div>
-      </div>
-
-      <section class="surface passport-block">
-        <h2 class="passport-title">Акцент палитры</h2>
-        <div class="tag-row">
-          ${accents.map((a) => `
-            <button class="tag ${accent === a.id ? 'is-active' : ''}" type="button" data-action="set-accent" data-accent="${a.id}">${a.label}</button>
-          `).join('')}
-        </div>
-      </section>
-
-      <form class="surface passport-block" id="profile-form">
-        <h2 class="passport-title">Профиль и паспорт</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label for="pf-name">Имя</label>
-            <input id="pf-name" class="input" name="name" value="${esc(data.profile.name)}">
-          </div>
-          <div class="field">
-            <label for="pf-role">Роль / направление</label>
-            <input id="pf-role" class="input" name="role" value="${esc(data.profile.role)}">
-          </div>
-          <div class="field">
-            <label for="pf-uni">Вуз</label>
-            <input id="pf-uni" class="input" name="university" value="${esc(data.passport.summary.university)}">
-          </div>
-          <div class="field">
-            <label for="pf-prog">Программа и курс</label>
-            <input id="pf-prog" class="input" name="program" value="${esc(data.passport.summary.program)}">
-          </div>
-        </div>
-        <div class="field">
-          <label for="pf-bio">О себе</label>
-          <textarea id="pf-bio" class="textarea" name="bio">${esc(data.profile.bio)}</textarea>
-        </div>
-        <div>
-          <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Сохранить изменения</button>
-        </div>
-      </form>
-    `;
-  }
-
-  function renderAchievementModal(ach) {
-    const item = ach || {
-      id: '',
-      title: '',
-      desc: '',
-      icon: 'award',
-      rarity: 'rare',
-      unlocked: true,
-      date: new Date().toISOString().slice(0, 7)
-    };
-    const allIcons = getAllLucideIcons();
-    const initialIcons = allIcons.slice(0, 180);
-
-    return `
-      <form id="ach-form" class="passport-block" data-id="${esc(item.id)}">
-        <div class="passport-head">
-          <h2 class="passport-title">${item.id ? 'Редактировать достижение' : 'Новое достижение'}</h2>
-          <button class="btn btn-icon btn-ghost" type="button" data-action="modal-close" aria-label="Закрыть"><i data-lucide="x"></i></button>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="ach-title">Название</label>
-            <input id="ach-title" class="input" name="title" required value="${esc(item.title)}">
-          </div>
-          <div class="field">
-            <label for="ach-rarity">Редкость</label>
-            <select id="ach-rarity" class="select" name="rarity">
-              ${Object.entries(RARITY_LABELS).map(([k, v]) => `
-                <option value="${k}" ${item.rarity === k ? 'selected' : ''}>${v}</option>
-              `).join('')}
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="ach-desc">Описание</label>
-          <textarea id="ach-desc" class="textarea" name="desc">${esc(item.desc)}</textarea>
-        </div>
-        <div class="icon-picker-wrap">
-          <div class="icon-picker-toolbar">
-            <label for="ach-icon-search" style="font-size:12.5px;font-weight:600;color:var(--ink-2);">Иконка Lucide</label>
-            <input id="ach-icon-search" class="input" style="max-width:240px;padding:7px 11px;" placeholder="Фильтр (rocket, star...)" value="${esc(item.icon)}">
-            <input type="hidden" name="icon" id="ach-icon-val" value="${esc(item.icon)}">
-            <span class="icon-picker-count" id="ach-icon-count">${allIcons.length} доступно</span>
-          </div>
-          <div class="icon-picker-grid" id="ach-icon-grid">
-            ${initialIcons.map((name) => `
-              <button class="icon-pick-btn ${item.icon === name ? 'is-selected' : ''}" type="button" data-icon-pick="${esc(name)}" title="${esc(name)}">
-                <i data-lucide="${esc(name)}"></i>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" name="unlocked" ${item.unlocked ? 'checked' : ''}>
-            <span>Открыто</span>
-          </label>
-          <div style="display:flex;gap:8px;">
-            ${item.id ? `<button class="btn btn-ghost" type="button" data-action="ach-delete" data-id="${esc(item.id)}">Удалить</button>` : ''}
-            <button class="btn btn-primary" type="submit">Сохранить</button>
-          </div>
-        </div>
-      </form>
-    `;
-  }
-
-  function renderSearchDropdown(query, data) {
-    const q = query.trim().toLowerCase();
-    if (!q) return '';
-    const hits = [];
-    data.passport.tracks.forEach((t) => {
-      if (`${t.title} ${t.code} ${t.note}`.toLowerCase().includes(q)) {
-        hits.push({ href: '#/passport', label: t.title, sub: `Трек · ${t.code}` });
-      }
-    });
-    data.passport.projects.forEach((p) => {
-      if (`${p.title} ${p.kind} ${p.tag}`.toLowerCase().includes(q)) {
-        hits.push({ href: '#/passport', label: p.title, sub: `Проект · ${p.date}` });
-      }
-    });
-    data.achievements.forEach((a) => {
-      if (`${a.title} ${a.desc} ${a.icon}`.toLowerCase().includes(q)) {
-        hits.push({ href: '#/achievements', label: a.title, sub: 'Достижение' });
-      }
-    });
-    if (!hits.length) {
-      return `<div style="padding:14px;color:var(--ink-3);font-size:13.5px;">Ничего не найдено</div>`;
-    }
-    return hits.slice(0, 8).map((h) => `
-      <a class="hs-item" href="${h.href}">
-        <div>
-          <div style="font-weight:600;font-size:14px;">${esc(h.label)}</div>
-          <div style="color:var(--ink-3);font-size:12px;">${esc(h.sub)}</div>
-        </div>
-      </a>
-    `).join('');
-  }
-
-  w.AppViews = {
-    renderTopbar,
-    renderHome,
-    renderPassport,
-    renderAchievements,
-    renderEditor,
-    renderAchievementModal,
-    renderSearchDropdown
-  };
-})(window);
+// #region Общие компоненты разметки
+function themeBtn(extra){return`<button class="icon-btn theme-toggle${extra?' '+extra:''}" data-action="theme" title="Переключить тему" aria-label="Переключить тему"><i data-lucide="${state.theme==='dark'?'sun':'moon'}"></i></button>`}
+function letterChip(g){const l=letterOf(g);return`<span class="letter lt-${l}">${l}</span>`}
+function swatchRow(kind,ids,current){
+return`<div class="swatches" role="radiogroup" aria-label="Цвет">${Object.keys(COLORS).map(c=>`<button class="swatch pc-${c}${c===current?' sel':''}" data-action="set-color" data-kind="${kind}" ${ids} data-color="${c}" title="${COLORS[c]}" aria-label="${COLORS[c]}"></button>`).join('')}</div>`;
+}
+function accentOptions(){
+const cur=state.course.accent||'yellow';
+return`<div class="accent-options">${Object.entries(ACCENTS).map(([k,v])=>`<button class="accent-opt${k===cur?' sel':''}" data-action="set-accent" data-accent="${k}"><span class="dot" style="background:linear-gradient(135deg,${v.a},${v.b})"></span>${v.name}<span class="check"><i data-lucide="check"></i></span></button>`).join('')}</div>`;
+}
+// Пикер иконок: вся библиотека Lucide (динамически из window.lucide.icons), с поиском и счётчиком.
+// Фолбэк на встроенный список ICONS, если библиотека ещё не догрузилась.
+function lucideIconNames(){
+try{
+const src=window.lucide&&window.lucide.icons;
+if(!src||!Object.keys(src).length)return null;
+return Object.keys(src).map(pascalName=>{
+// PascalCase → kebab-case (названия data-lucide)
+return pascalName.replace(/([a-z0-9])([A-Z])/g,'$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1-$2').toLowerCase();
+});
+}catch{return null}
+}
+function iconListAll(){
+const dyn=lucideIconNames();
+if(dyn)return[...new Set(dyn)].sort();
+return[...new Set(ICONS.map(i=>i[0]))].sort();
+}
+const ACH_RAR_LBL={common:'common',uncommon:'uncommon',rare:'rare'};
+function iconGridHtml(filter,current){
+const q=(filter||'').trim().toLowerCase();
+const all=iconListAll();
+const list=q?all.filter(n=>n.includes(q)):all;
+const counter=`<div class="icon-count" id="icon-count">${list.length} / ${all.length}</div>`;
+if(!list.length)return counter+`<div class="hint" style="grid-column:1/-1;padding:12px;text-align:center">Ничего не найдено</div>`;
+return counter+list.slice(0,400).map(n=>`<button data-action="pp-icon" data-icon="${n}" class="${n===current?'sel':''}" title="${n}" aria-label="${n}"><i data-lucide="${n}"></i></button>`).join('')+(list.length>400?`<div class="hint" style="grid-column:1/-1;padding:8px;text-align:center">Показаны первые 400 — уточните запрос</div>`:'');
+}
+function miniCal(month,{marks,due,sel,prefix,counts}){
+marks=marks||new Set();due=due||new Set();counts=counts||new Map();
+const first=new Date(month.y,month.m,1),start=(first.getDay()+6)%7,days=new Date(month.y,month.m+1,0).getDate(),t=today();
+let cells='';
+for(let i=0;i<start;i++)cells+='<span class="mc-cell"></span>';
+for(let d=1;d<=days;d++){
+const ds=iso(new Date(month.y,month.m,d));
+const cls=['mc-cell'];if(marks.has(ds))cls.push('series');if(ds===t)cls.push('today');if(ds===sel)cls.push('sel');
+const evCount=counts.get(ds)||0;
+const dots=evCount>0?`<span class="mc-dots">${Array.from({length:Math.min(evCount,3)},()=>'<i class="mc-ev"></i>').join('')}${evCount>3?'<i class="mc-more">+</i>':''}</span>`:'';
+cells+=`<button class="${cls.join(' ')}" data-action="${prefix}-pick" data-date="${ds}"><span class="mc-num">${d}</span>${dots}</button>`;
+}
+return`<div class="mini-cal"><div class="mc-head"><button class="icon-btn plain sm" data-action="${prefix}-prev" aria-label="Предыдущий месяц"><i data-lucide="chevron-left"></i></button><span class="mc-title">${MONTHS[month.m]} <em>${month.y}</em></span><button class="icon-btn plain sm" data-action="${prefix}-next" aria-label="Следующий месяц"><i data-lucide="chevron-right"></i></button></div><div class="mc-grid mc-wd">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="mc-grid">${cells}</div></div>`;
+}
+function linkChip(l){
+const label=l.label||hostOf(l.url)||'Ссылка';
+return`<a class="link-chip" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)}"><i data-lucide="link-2"></i><span>${esc(label)}</span><i data-lucide="arrow-up-right"></i></a>`;
+}
+function dueChip(kind,ids,date,done){
+const over=date&&diffD(date,today())<0&&!done;
+return`<button class="due-chip${date?' set':''}${over?' over':''}" data-action="open-date" data-kind="${kind}" ${ids} title="${date?'Срок: '+fmtLong(date)+(over?' · просрочено':''):'Назначить дату'}"><i data-lucide="${over?'alarm-clock':'calendar'}"></i>${date?dayLabel(date):'дата'}</button>`;
+}
+function timeChip(ids,date,time,end){
+const label=time?(end?time+'–'+end:time):'время';
+return`<button class="time-chip${time?' set':''}" data-action="open-time" ${ids} ${date?'':'disabled'} title="${date?(time?'Время: '+label+' · изменить':'Добавить время выполнения'):'Сначала назначьте дату'}"><i data-lucide="clock"></i>${label}</button>`;
+}
+function gradeChipBtn(g,kind,ids){
+return`<button class="grade-chip" data-action="open-grade" data-kind="${kind}" ${ids} title="Оценка ${g.g.toFixed(1)} · ${g.pct}% · изменить">${letterChip(g.g)}<span class="g-val">${g.g.toFixed(1)}</span></button>`;
+}
+function arrows(list,ids,id,idx,len){
+return`<span class="row-arrows"><button data-action="move" data-list="${list}" ${ids} data-id="${id}" data-dir="-1" ${idx===0?'disabled':''} aria-label="Вверх"><i data-lucide="chevron-up"></i></button><button data-action="move" data-list="${list}" ${ids} data-id="${id}" data-dir="1" ${idx===len-1?'disabled':''} aria-label="Вниз"><i data-lucide="chevron-down"></i></button></span>`;
+}
+function linksEditor(items,path,addAct,delAct,bindKind){
+return`<div class="sub-list">${items.map((l,i)=>`<div class="sub-row two"><span class="sub-num">Ссылка ${i+1}</span><input class="field" data-bind="${bindKind}.${path}.${l.id}.url" value="${esc(l.url)}" placeholder="https://…" inputmode="url"><input class="field" data-bind="${bindKind}.${path}.${l.id}.label" value="${esc(l.label)}" placeholder="Подпись"><button class="icon-btn plain sm danger" data-action="${delAct}" data-path="${path}" data-id="${l.id}" aria-label="Удалить ссылку"><i data-lucide="trash-2"></i></button></div>`).join('')}<button class="add-line" data-action="${addAct}" data-path="${path}"><i data-lucide="plus"></i>Добавить ссылку</button></div>`;
+}
+function textListEditor(items,path,addAct,delAct,label,bindKind){
+return`<div class="sub-list">${items.map((c,i)=>`<div class="sub-row"><span class="sub-num">${label} ${i+1}</span><input class="field" data-bind="${bindKind}.${path}.${c.id}.text" value="${esc(c.text)}" placeholder="Формулировка…"><button class="icon-btn plain sm danger" data-action="${delAct}" data-path="${path}" data-id="${c.id}" aria-label="Удалить"><i data-lucide="trash-2"></i></button></div>`).join('')}<button class="add-line" data-action="${addAct}" data-path="${path}"><i data-lucide="plus"></i>Добавить</button></div>`;
+}
+// #endregion
+// #region Шапка
+function renderHeader(){
+const r=route(),ed=r.name.startsWith('edit');
+const narrow=['editCourse','editModule','editDisc','disc'].includes(r.name);
+$('#topbar-bar').classList.toggle('narrow',narrow);
+$('#foot').classList.toggle('narrow',narrow);
+$('#foot').hidden=r.name==='calendar'&&matchMedia('(max-width:760px)').matches;
+const g=gpa();
+$('#bar-actions').innerHTML=ed
+?`${sessPillHtml()}<a class="btn btn-soft" href="#/"><i data-lucide="log-out"></i><span class="hide-s">Выйти из редактора</span></a>${themeBtn('hide-s')}${menuBtn()}`
+:`${sessPillHtml()}<a class="gpa-pill" href="#/passport" title="Образовательный паспорт"><span class="gpa-label">GPA</span><b>${g?g.toFixed(1):'—'}</b>${g?letterChip(g):''}</a>
+<a class="icon-btn hide-s${r.name==='calendar'?' active':''}" href="#/calendar" title="Календарь" aria-label="Календарь"><i data-lucide="calendar-days"></i></a>
+<a class="icon-btn hide-s${r.name==='favorites'?' active':''}" href="#/favorites" title="Избранное" aria-label="Избранное"><i data-lucide="star"></i></a>
+<a class="icon-btn hide-s" href="#/editor" title="Редактор курса" aria-label="Редактор курса"><i data-lucide="settings-2"></i></a>${themeBtn('hide-s')}${menuBtn()}`;
+icons();sessTickFn();
+}
+function applyTheme(){
+document.documentElement.dataset.theme=state.theme;
+document.documentElement.dataset.accent=state.course.accent||'yellow';
+document.documentElement.style.colorScheme=state.theme;
+const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||(state.theme==='dark'?'#141310':'#F5F3EC');
+const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=bg;
+const sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(sb)sb.content='black-translucent';
+}
+// #endregion
+// #region Роутер и общий рендер
+function route(){
+const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+if(!p.length)return{name:'home'};
+if(p[0]==='stats'||p[0]==='passport')return{name:'passport'};
+if(p[0]==='journal')return{name:'journal'};
+if(p[0]==='inbox')return{name:'inbox'};
+if(p[0]==='favorites')return{name:'favorites'};
+if(p[0]==='plan')return{name:'plan'};
+if(p[0]==='calendar')return{name:'calendar'};
+if(p[0]==='search')return{name:'search'};
+if(p[0]==='editor'){
+if(p[1]==='module'&&p[2])return{name:'editModule',mid:p[2]};
+if(p[1]==='discipline'&&p[2]&&p[3])return{name:'editDisc',mid:p[2],did:p[3]};
+return{name:'editCourse'};
+}
+if(p[0]==='module'&&p[1]){
+if(p[2]==='discipline'&&p[3])return{name:'disc',mid:p[1],did:p[3]};
+return{name:'module',mid:p[1]};
+}
+return{name:'home'};
+}
+let pageCleanup=null;
+function render(opts={}){
+const y=scrollY;
+closePopover();closeSearch();
+if(pageCleanup){pageCleanup();pageCleanup=null}
+ensureV4();
+renderHeader();
+const r=route();let html='';
+const app=$('#app');
+app.classList.toggle('narrow',['editCourse','editModule','editDisc','disc'].includes(r.name));
+if(r.name==='home')html=homePage();
+else if(r.name==='passport')html=passportPage();
+else if(r.name==='journal')html=journalPage();
+else if(r.name==='inbox')html=inboxPage();
+else if(r.name==='favorites')html=favoritesPage();
+else if(r.name==='plan')html=planPage();
+else if(r.name==='calendar')html=calendarPage();
+else if(r.name==='search')html=searchPage();
+else if(r.name==='editCourse')html=editCoursePage();
+else if(r.name==='editModule'){const m=findM(r.mid);html=m?editModulePage(m):notFound()}
+else if(r.name==='editDisc'){const m=findM(r.mid),d=findD(m,r.did);html=m&&d?editDiscPage(m,d):notFound()}
+else if(r.name==='module'){const m=findM(r.mid);html=m?modulePage(m):notFound()}
+else if(r.name==='disc'){const m=findM(r.mid),d=findD(m,r.did);html=m&&d?discPage(m,d):notFound()}
+app.innerHTML=html;icons();
+bindCloudPanel();
+if(r.name==='calendar')afterCalendar();
+if(r.name==='search')afterSearch();
+if(r.name==='passport')afterPassport();
+const ctxM=r.mid?findM(r.mid):null;
+const ctxColor=r.name==='module'&&ctxM?ctxM.color:(r.name==='disc'&&ctxM?(findD(ctxM,r.did)||{}).color:null);
+if(ctxColor)document.documentElement.dataset.ctx=ctxColor;else delete document.documentElement.dataset.ctx;
+if(ui.scrollSel){const el=app.querySelector(ui.scrollSel);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}ui.scrollSel=null}
+if(ui.focusSel){const f=app.querySelector(ui.focusSel);if(f){f.focus();if(f.select)try{f.select()}catch{}}ui.focusSel=null}
+scrollTo(0,opts.top?0:y);
+document.title=r.name==='home'?`larpdeez — ${state.course.name||'учебное пространство'}`:'larpdeez';
+}
+function notFound(){return`<div class="page"><div class="empty" style="margin-top:30px"><i data-lucide="compass"></i><p>Страница не найдена — возможно, элемент был удалён.</p><a class="btn btn-primary" href="#/">На главную</a></div></div>`}
+// #endregion

@@ -1,240 +1,139 @@
-/* Volumetric NFT-like Achievement Badges, Icon Picker & Rarity FX */
+/* === Достижения: NFT-подобные объёмные медали с эффектами редкости === */
+.ach{
+display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0;
+perspective:900px;
+}
+.ach b{font-size:11px;font-weight:700;line-height:1.25;max-height:28px;overflow:hidden;overflow-wrap:anywhere;letter-spacing:-.01em}
+.ach-date{font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.ach.locked b,.ach.locked .ach-date{color:var(--muted)}
 
-.ach-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: var(--grid-gap);
+/* Контейнер 3D-объекта */
+.ach-medal{
+position:relative;width:96px;height:96px;flex:none;
+transform-style:preserve-3d;will-change:transform;
+transform:perspective(900px) rotateX(0deg) rotateY(0deg);
+transition:filter .35s var(--ease-out);
+filter:drop-shadow(0 10px 18px rgba(15,15,20,.22)) drop-shadow(0 3px 6px rgba(15,15,20,.14));
+}
+.ach:hover .ach-medal{filter:drop-shadow(0 18px 28px rgba(15,15,20,.3)) drop-shadow(0 5px 10px rgba(15,15,20,.18))}
+.ach.locked .ach-medal{filter:drop-shadow(0 5px 9px rgba(15,15,20,.13))}
+[data-theme="dark"] .ach.unlocked .ach-medal{filter:drop-shadow(0 12px 22px rgba(0,0,0,.6)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+[data-theme="dark"] .ach.locked .ach-medal{filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+[data-theme="dark"] .ach.rar-rare .ach-medal{filter:drop-shadow(0 14px 26px rgba(124,58,237,.42)) drop-shadow(0 5px 10px rgba(247,206,91,.26)) drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+
+/* Слои объекта */
+.ach-obj{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(0)}
+.ach-ic{
+position:absolute;left:50%;top:50%;width:38%;height:38%;
+display:flex;align-items:center;justify-content:center;
+transform:translate(-50%,-50%) translateZ(22px);
+filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));
+pointer-events:none;
+}
+.ach-ic svg.lucide{
+width:100%;height:100%;stroke-width:2.2;
+stroke:url(#ldzIc);color:var(--am-hi);
+}
+.ach.locked .ach-ic{opacity:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.ach.locked .ach-ic svg.lucide{stroke:url(#ldzIcL);color:#EDEFF3}
+
+/* Блик, следящий за курсором */
+.ach-shine{
+position:absolute;inset:9%;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at var(--mx,34%) var(--my,26%),rgba(255,255,255,.5),rgba(255,255,255,0) 58%);
+opacity:0;transform:translateZ(14px);transition:opacity .25s var(--ease-out);
+mix-blend-mode:screen;
+}
+.ach:hover .ach-shine{opacity:.85}
+.ach.locked .ach-shine{display:none}
+
+/* === NFT-эффекты редкости === */
+/* Фольга: переливающаяся плёнка поверх медали */
+.ach-foil{
+position:absolute;inset:5%;pointer-events:none;
+transform:translateZ(18px);
+background:linear-gradient(115deg,
+transparent 20%,
+rgba(255,122,198,.16) 34%,
+rgba(124,58,237,.14) 44%,
+rgba(46,99,201,.16) 54%,
+rgba(30,154,99,.13) 64%,
+transparent 78%);
+mix-blend-mode:overlay;
+opacity:0;transition:opacity .3s var(--ease-out);
+}
+.ach:hover .ach-foil{opacity:1}
+.ach.locked .ach-foil{display:none}
+
+/* Искры редких (rar-rare) */
+.ach-spark{
+position:absolute;width:13px;height:13px;border-radius:50%;
+background:radial-gradient(circle,#fff,var(--acid),transparent 70%);
+filter:blur(1.5px);pointer-events:none;transform:translateZ(34px);
+animation:achSpark 3.2s ease-in-out infinite;
+}
+.ach-spark.s1{top:-3px;right:-5px}
+.ach-spark.s2{bottom:2px;left:-5px;width:10px;height:10px;animation-delay:1.4s}
+@keyframes achSpark{0%,100%{opacity:.25;transform:translateZ(34px) scale(.55)}50%{opacity:1;transform:translateZ(34px) scale(1.25)}}
+
+/* Редкая — голографическое свечение под медалью */
+.ach.unlocked.rar-rare .ach-medal{
+filter:drop-shadow(0 12px 22px rgba(124,58,237,.30)) drop-shadow(0 4px 8px rgba(247,206,91,.22)) drop-shadow(0 10px 18px rgba(15,15,20,.2));
+}
+.ach.unlocked.rar-rare:hover .ach-medal{
+filter:drop-shadow(0 20px 34px rgba(124,58,237,.4)) drop-shadow(0 6px 12px rgba(247,206,91,.3)) drop-shadow(0 5px 10px rgba(15,15,20,.18));
+}
+/* Обычная (uncommon) — мягкий цветной ореол */
+.ach.unlocked.rar-uncommon .ach-medal{
+filter:drop-shadow(0 10px 18px rgba(15,15,20,.2)) drop-shadow(0 4px 10px color-mix(in srgb,var(--accent) 26%,transparent));
 }
 
-.ach-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 14px;
-  padding: 24px 18px 20px;
-  border-radius: var(--r-lg);
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: transform var(--t-med) var(--ease-spring), box-shadow var(--t-med) var(--ease-out), border-color var(--t-fast) var(--ease-out);
-  perspective: 900px;
-}
+/* Появление полученной награды */
+.ach.unlocked .ach-medal{animation:achPop .55s var(--ease-spring) both}
+@keyframes achPop{from{transform:perspective(900px) rotateX(14deg) rotateY(-22deg) scale(.62);opacity:.35}}
 
-.ach-card::before {
-  content: '';
-  position: absolute;
-  inset: -40% -20% auto;
-  height: 150px;
-  background: radial-gradient(circle, var(--ach-glow, var(--accent-soft)), transparent 70%);
-  opacity: 0.7;
-  pointer-events: none;
+/* Бирка редкости на карточке */
+.ach-rar{
+font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+padding:2px 7px;border-radius:6px;line-height:1.4;flex:none;
 }
+.ach-rar.r-common{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.ach-rar.r-uncommon{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.ach-rar.r-rare{background:linear-gradient(100deg,#7C3AED,#2E63C9);color:#fff;border:1px solid transparent}
 
-.ach-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+/* Прогресс в заголовке панели */
+.ach-prog{flex:1;max-width:190px;margin-left:auto;display:flex;align-items:center}
+.ach-prog .bar{flex:1;height:5px}
+
+/* Лента и полная сетка */
+.ach-clip{position:relative}
+.ach-clip:not(.open) .ach-grid{
+display:flex;gap:14px;overflow-x:auto;
+padding:10px 4px 14px;
+scroll-snap-type:x proximity;
+scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
 }
+.ach-clip:not(.open) .ach{flex:0 0 104px;scroll-snap-align:start}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar{height:8px}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-track{background:transparent}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px;border:2px solid var(--surface)}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.ach-clip:not(.open)::after{content:'';position:absolute;top:0;right:0;bottom:16px;width:48px;background:linear-gradient(90deg,transparent,var(--surface));pointer-events:none}
+.ach-clip.open .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px;padding:8px 4px 4px}
+.ach-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 
-.ach-card.is-locked {
-  opacity: 0.56;
-  filter: grayscale(0.75);
+@media(max-width:760px){
+.ach-clip:not(.open) .ach{flex-basis:92px}
+.ach-clip.open .ach-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 10px}
+.ach-medal{width:84px;height:84px}
+.ach-prog{max-width:120px}
 }
-
-.ach-card.is-locked:hover {
-  opacity: 0.85;
-  filter: grayscale(0.35);
+/* На тач-устройствах tilt отключён, блик статичный */
+@media(hover:none){
+.ach-shine{display:none}
+.ach-foil{opacity:.4}
+.ach-medal{transform:none!important}
 }
-
-/* Volumetric 3D coin / collectible medallion */
-.ach-medal {
-  position: relative;
-  width: 92px;
-  height: 92px;
-  border-radius: 30%;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
-  transition: transform var(--t-slow) var(--ease-spring);
-  background: linear-gradient(145deg, var(--ach-c1, #FFE066), var(--ach-c2, #F59E0B));
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.75),
-    inset 0 -8px 14px rgba(0, 0, 0, 0.28),
-    0 14px 26px -10px var(--ach-shadow, rgba(245, 158, 11, 0.55)),
-    0 2px 0 1px rgba(255, 255, 255, 0.35);
-}
-
-.ach-card:hover .ach-medal {
-  transform: rotateY(-12deg) rotateX(10deg) translateZ(10px) scale(1.04);
-}
-
-.ach-medal::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border-radius: 26%;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.22));
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  pointer-events: none;
-}
-
-.ach-medal::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 30%;
-  background: conic-gradient(from 120deg, transparent 0%, rgba(255, 255, 255, 0.55) 14%, transparent 28%, transparent 100%);
-  mix-blend-mode: overlay;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.ach-medal-inner {
-  position: relative;
-  z-index: 2;
-  width: 58px;
-  height: 58px;
-  border-radius: 24%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.16));
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #FFFFFF;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
-}
-
-.ach-medal-inner svg {
-  width: 30px;
-  height: 30px;
-  stroke-width: 2.2;
-}
-
-/* Rarity palettes */
-.ach-rarity-common {
-  --ach-c1: #94A3B8;
-  --ach-c2: #475569;
-  --ach-shadow: rgba(71, 85, 105, 0.45);
-  --ach-glow: rgba(148, 163, 184, 0.22);
-}
-
-.ach-rarity-rare {
-  --ach-c1: #38BDF8;
-  --ach-c2: #2563EB;
-  --ach-shadow: rgba(37, 99, 235, 0.52);
-  --ach-glow: rgba(56, 189, 248, 0.28);
-}
-
-.ach-rarity-epic {
-  --ach-c1: #C084FC;
-  --ach-c2: #7C3AED;
-  --ach-shadow: rgba(124, 58, 237, 0.55);
-  --ach-glow: rgba(192, 132, 252, 0.28);
-}
-
-.ach-rarity-legendary {
-  --ach-c1: #FDE047;
-  --ach-c2: #EA580C;
-  --ach-shadow: rgba(234, 88, 12, 0.58);
-  --ach-glow: rgba(253, 224, 71, 0.34);
-}
-
-.ach-rarity-holo {
-  --ach-c1: #2DD4BF;
-  --ach-c2: #EC4899;
-  --ach-shadow: rgba(236, 72, 153, 0.5);
-  --ach-glow: rgba(45, 212, 191, 0.28);
-}
-
-.ach-title {
-  margin: 0;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.25;
-}
-
-.ach-desc {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.ach-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--r-xs);
-  background: var(--bg-sunken);
-  color: var(--ink-3);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* Full Lucide Icon Picker */
-.icon-picker-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.icon-picker-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.icon-picker-count {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-}
-
-.icon-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-  gap: 6px;
-  max-height: 300px;
-  overflow: auto;
-  padding: 8px;
-  border-radius: var(--r-md);
-  background: var(--bg-sunken);
-  border: 1px solid var(--line);
-}
-
-.icon-pick-btn {
-  width: 100%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-xs);
-  border: 1px solid transparent;
-  background: var(--bg-elev);
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: transform var(--t-fast) var(--ease-spring), border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
-}
-
-.icon-pick-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-  transform: scale(1.06);
-}
-
-.icon-pick-btn.is-selected {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
-  color: var(--ink);
-}
-
-.icon-pick-btn svg {
-  width: 20px;
-  height: 20px;
+@media(prefers-reduced-motion:reduce){
+.ach-spark,.ach.unlocked .ach-medal{animation:none!important}
 }

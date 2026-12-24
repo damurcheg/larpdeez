@@ -1,0 +1,149 @@
+/* ---------- Карточка достижения ---------- */
+.ach{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:8px;min-width:0;perspective:900px;
+}
+.ach b{
+  font-size:11px;font-weight:700;line-height:1.25;letter-spacing:-.01em;
+  max-height:28px;overflow:hidden;overflow-wrap:anywhere;
+}
+.ach-date{font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.ach.locked b,.ach.locked .ach-date{color:var(--muted)}
+
+/* ---------- Палитры редкости (металлы + камни + rare) ---------- */
+.ach-medal{
+  --am-hi:#FFF6D8;--am-mid:#F7CE5B;--am-lo:#C98A16;--am-deep:#7A4E06;--am-glow:#F7CE5B;
+}
+.ach-medal[data-tier="silver"]{--am-hi:#FFFFFF;--am-mid:#DCE3EC;--am-lo:#9AA6B6;--am-deep:#5A6472;--am-glow:#DCE3EC}
+.ach-medal[data-tier="bronze"]{--am-hi:#FFE2C4;--am-mid:#E0A063;--am-lo:#A9662C;--am-deep:#6A3A12;--am-glow:#E0A063}
+.ach-medal[data-tier="emerald"]{--am-hi:#DFFCE9;--am-mid:#5FD69A;--am-lo:#1E9A63;--am-deep:#0B5236;--am-glow:#5FD69A}
+.ach-medal[data-tier="azure"]{--am-hi:#E2F4FF;--am-mid:#6FC2F0;--am-lo:#2179B8;--am-deep:#0C4468;--am-glow:#6FC2F0}
+.ach-medal[data-tier="indigo"]{--am-hi:#E6E7FF;--am-mid:#8C8FF0;--am-lo:#4245B8;--am-deep:#22246A;--am-glow:#8C8FF0}
+.ach-medal[data-tier="violet"]{--am-hi:#F3E6FF;--am-mid:#BE8CF5;--am-lo:#7A3FC0;--am-deep:#3E1A6B;--am-glow:#BE8CF5}
+.ach-medal[data-tier="coral"]{--am-hi:#FFE6DA;--am-mid:#FF9A6B;--am-lo:#D2542A;--am-deep:#7A2A12;--am-glow:#FF9A6B}
+.ach-medal[data-tier="rose"]{--am-hi:#FFE3EE;--am-mid:#FF8FB4;--am-lo:#C93F70;--am-deep:#75143C;--am-glow:#FF8FB4}
+.ach-medal[data-tier="teal"]{--am-hi:#DDFBF6;--am-mid:#5FD8CB;--am-lo:#189A90;--am-deep:#0A4E4A;--am-glow:#5FD8CB}
+.ach-medal[data-tier="amber"]{--am-hi:#FFF0D2;--am-mid:#FFC463;--am-lo:#C97A12;--am-deep:#7A4406;--am-glow:#FFC463}
+.ach-medal[data-tier="rare"]{--am-hi:#FFFFFF;--am-mid:#C9F158;--am-lo:#7C3AED;--am-deep:#2A0E63;--am-glow:#C9F158}
+.ach.locked .ach-medal{--am-hi:#EDEFF3;--am-mid:#C3C8D1;--am-lo:#8A9099;--am-deep:#4A4F58;--am-glow:#8A9099}
+
+/* ---------- 3D-контейнер медали ---------- */
+.ach-medal{
+  position:relative;width:96px;height:96px;flex:none;
+  transform-style:preserve-3d;will-change:transform;
+  transform:perspective(900px) rotateX(0deg) rotateY(0deg);
+  transition:filter .35s var(--ease-out);
+  filter:drop-shadow(0 10px 18px rgba(15,15,20,.22)) drop-shadow(0 3px 6px rgba(15,15,20,.14));
+}
+.ach:hover .ach-medal{
+  filter:drop-shadow(0 18px 28px rgba(15,15,20,.3))
+         drop-shadow(0 5px 10px rgba(15,15,20,.18))
+         drop-shadow(0 0 16px color-mix(in srgb,var(--am-glow) 38%,transparent));
+}
+.ach.locked .ach-medal{filter:drop-shadow(0 5px 9px rgba(15,15,20,.13))}
+.ach.locked:hover .ach-medal{filter:drop-shadow(0 8px 14px rgba(15,15,20,.18))}
+[data-theme="dark"] .ach.unlocked .ach-medal{
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.6)) drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+[data-theme="dark"] .ach.unlocked:hover .ach-medal{
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))
+         drop-shadow(0 0 20px color-mix(in srgb,var(--am-glow) 45%,transparent));
+}
+[data-theme="dark"] .ach.locked .ach-medal{filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+
+/* Редкие награды — постоянное свечение */
+.ach.unlocked.tier-rare .ach-medal{
+  filter:drop-shadow(0 12px 20px rgba(15,15,20,.26))
+         drop-shadow(0 0 18px color-mix(in srgb,var(--am-glow) 50%,transparent))
+         drop-shadow(0 0 34px color-mix(in srgb,#7C3AED 32%,transparent));
+}
+[data-theme="dark"] .ach.unlocked.tier-rare .ach-medal{
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.65))
+         drop-shadow(0 0 22px color-mix(in srgb,var(--am-glow) 55%,transparent))
+         drop-shadow(0 0 40px color-mix(in srgb,#7C3AED 40%,transparent));
+}
+
+/* ---------- Слои объекта ---------- */
+.ach-obj{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(0)}
+.ach-holo-path{mix-blend-mode:screen;opacity:.9}
+.ach-ic{
+  position:absolute;left:50%;top:50%;width:38%;height:38%;
+  display:flex;align-items:center;justify-content:center;
+  transform:translate(-50%,-50%) translateZ(22px);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));pointer-events:none;
+}
+.ach-ic svg.lucide{width:100%;height:100%;stroke-width:2.2;stroke:url(#ldzIc);color:var(--am-hi)}
+.ach.locked .ach-ic{opacity:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.ach.locked .ach-ic svg.lucide{stroke:url(#ldzIcL);color:#EDEFF3}
+
+/* Блик, следящий за курсором */
+.ach-shine{
+  position:absolute;inset:9%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,34%) var(--my,26%),rgba(255,255,255,.5),rgba(255,255,255,0) 58%);
+  opacity:0;transform:translateZ(14px);transition:opacity .25s var(--ease-out);
+  mix-blend-mode:screen;
+}
+.ach:hover .ach-shine{opacity:.85}
+.ach.locked .ach-shine{display:none}
+
+/* Появление полученной награды (без forwards-fill, чтобы не конфликтовать с tilt) */
+.ach.unlocked .ach-medal{animation:achPop .6s var(--ease-spring)}
+@keyframes achPop{from{transform:perspective(900px) rotateX(14deg) rotateY(-22deg) scale(.62);opacity:.35}}
+
+/* Искры редких наград */
+.ach.unlocked.tier-rare .ach-medal::before,
+.ach.unlocked.tier-rare .ach-medal::after{
+  content:'';position:absolute;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle,var(--acid),transparent 70%);
+  filter:blur(2px);pointer-events:none;transform:translateZ(34px);
+  animation:rareSpark 3.6s ease-in-out infinite;
+}
+.ach.unlocked.tier-rare .ach-medal::before{top:-2px;right:-4px;animation-delay:.4s}
+.ach.unlocked.tier-rare .ach-medal::after{bottom:2px;left:-4px;width:10px;height:10px;animation-delay:1.6s}
+@keyframes rareSpark{
+  0%,100%{opacity:.3;transform:translateZ(34px) scale(.6)}
+  50%{opacity:1;transform:translateZ(34px) scale(1.2)}
+}
+
+/* ---------- Прогресс в заголовке панели ---------- */
+.ach-prog{flex:1;max-width:190px;margin-left:auto;display:flex;align-items:center}
+.ach-prog .bar{flex:1;height:5px}
+
+/* ---------- Лента (свёрнуто) и полная сетка (раскрыто) ---------- */
+.ach-clip{position:relative}
+.ach-clip:not(.open) .ach-grid{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:10px 4px 14px;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
+}
+.ach-clip:not(.open) .ach{flex:0 0 104px;scroll-snap-align:start}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar{height:8px}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-track{background:transparent}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px;border:2px solid var(--surface)}
+.ach-clip:not(.open) .ach-grid::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.ach-clip:not(.open)::after{
+  content:'';position:absolute;top:0;right:0;bottom:16px;width:48px;
+  background:linear-gradient(90deg,transparent,var(--surface));pointer-events:none;
+}
+.ach-clip.open .ach-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:22px 12px;padding:8px 4px 4px;
+}
+.ach-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+
+/* SVG-определения градиентов иконок */
+.ach-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- Адаптивность ---------- */
+@media(max-width:760px){
+  .ach-clip:not(.open) .ach{flex-basis:92px}
+  .ach-clip.open .ach-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 10px}
+  .ach-medal{width:84px;height:84px}
+  .ach-prog{max-width:120px}
+}
+/* На тач-устройствах tilt отключён, блик скрыт */
+@media(hover:none){
+  .ach-shine{display:none}
+  .ach-medal{transform:none!important}
+}
